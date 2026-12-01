@@ -2181,6 +2181,7 @@
           <label><input type="checkbox" id="confianzaPermisoEditarAlumnos"> ✏️ Permitir editar / registrar contactos de alumnos</label>
           <label><input type="checkbox" id="confianzaPermisoEliminarAlumnos"> 🗑️ Permitir eliminar alumnos</label>
           <label><input type="checkbox" id="confianzaPermisoVerRutas"> 🛣️ Permitir visualizar RUTAS</label>
+          <label><input type="checkbox" id="confianzaPermisoVerAlumnos"> 👥 Permitir visualizar ALUMNOS</label>
         </div>
         <button class="btn-save" onclick="crearUsuarioConfianzaJARVIS()">➕ Crear usuario autorizado</button>
         <div id="listaUsuariosConfianzaAdmin" style="margin-top:16px;"></div>
@@ -4775,14 +4776,13 @@
 
 
     function puedeVisualizarRutasJARVIS(){
-      // Se exige sesión autenticada y permiso explícito.
       if(!sesionActual) return false;
       if(sesionActual.role === 'PROGRAMADOR' || esProgramador) return true;
       if(sesionActual.role !== 'CONFIANZA') return false;
       return usuarioConfianzaPuedeJARVIS('verRutas') === true;
     }
 
-    function abrirAccesoRutasJARVIS(){
+    function abrirAccesoRutasJARVIS(url){
       if(!sesionActual){
         alert('🔐 RUTAS es un apartado restringido. Inicia sesión para solicitar acceso.');
         abrirModalLogin();
@@ -4792,8 +4792,18 @@
         alert('⛔ Tu cuenta inició sesión, pero no tiene autorización para visualizar RUTAS. Solicita al Programador que habilite ese permiso.');
         return false;
       }
-      mostrarAvisoModuloPendienteJARVIS('RUTAS');
-      return true;
+      if(url){ abrirLinkWeb(url); return true; }
+      var rutaGuardada=(customTabsMaster||[]).find(function(x){return String(x.label||'').replace(/^🔗\s*/,'').trim().toUpperCase()==='RUTAS' && x.link;});
+      if(rutaGuardada){ abrirLinkWeb(rutaGuardada.link); return true; }
+      alert('El encabezado RUTAS no tiene un enlace configurado. Verifica su dirección en el Modo Programador.');
+      return false;
+    }
+
+    function puedeVisualizarAlumnosJARVIS(){
+      if(!sesionActual) return false;
+      if(sesionActual.role === 'PROGRAMADOR' || esProgramador) return true;
+      if(sesionActual.role !== 'CONFIANZA') return false;
+      return usuarioConfianzaPuedeJARVIS('verAlumnos') === true;
     }
 
     function renderizarCustomNavTabs() {
@@ -4811,7 +4821,7 @@
         btn.dataset.jarvisAlumnos = item.id === 'jarvis-alumnos' ? '1' : '0';
         btn.onclick = function() {
           var esRutas = item.id === 'jarvis-rutas' || String(item.label || '').trim().toUpperCase() === 'RUTAS';
-          if(esRutas){ abrirAccesoRutasJARVIS(); return; }
+          if(esRutas){ var ruta=customTabsMaster.find(function(x){return String(x.label||'').replace(/^🔗\s*/,'').trim().toUpperCase()==='RUTAS' && x.link;}); abrirAccesoRutasJARVIS(ruta&&ruta.link); return; }
           if(item.id === 'jarvis-alumnos'){ mostrarAlumnos(); return; }
           mostrarAvisoModuloPendienteJARVIS(item.label);
         };
@@ -4825,7 +4835,7 @@
         btn.className = 'tab-btn';
         btn.textContent = '🔗 ' + (item.label || 'Enlace');
         btn.onclick = function() {
-          if(String(item.label || '').replace(/^🔗\s*/, '').trim().toUpperCase() === 'RUTAS'){ abrirAccesoRutasJARVIS(); return; }
+          if(String(item.label || '').replace(/^🔗\s*/, '').trim().toUpperCase() === 'RUTAS'){ abrirAccesoRutasJARVIS(item.link); return; }
           abrirLinkWeb(item.link);
         };
         container.appendChild(btn);
@@ -6453,7 +6463,7 @@
         verCV:false, agregarCVs:false, verExcel:false,
         verHorarios:false, agregarHorarios:false, editarHorarios:false,
         verAulas:false, crearReservas:false, editarReservas:false, aprobarReservas:false,
-        editarAlumnos:false, eliminarAlumnos:false, verRutas:false
+        editarAlumnos:false, eliminarAlumnos:false, verRutas:false, verAlumnos:false
       };
     }
 
@@ -6974,10 +6984,11 @@
       permisosNuevos.editarAlumnos=!!document.getElementById('confianzaPermisoEditarAlumnos').checked;
       permisosNuevos.eliminarAlumnos=!!document.getElementById('confianzaPermisoEliminarAlumnos').checked;
       permisosNuevos.verRutas=!!document.getElementById('confianzaPermisoVerRutas').checked;
+      permisosNuevos.verAlumnos=!!document.getElementById('confianzaPermisoVerAlumnos').checked;
       var u={id:Date.now(),username:username,displayName:nombre,password:password,sede:sede||'TODAS',activo:true,permisos:permisosNuevos};
       usuariosConfianzaDB.push(u); syncToCloud();
       ['confianzaUsuarioInput','confianzaNombreInput','confianzaPasswordInput','confianzaSedeInput'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;document.getElementById('confianzaPermisoVerRutas').checked=false;
+      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;document.getElementById('confianzaPermisoVerRutas').checked=false;document.getElementById('confianzaPermisoVerAlumnos').checked=false;
       renderizarUsuariosConfianzaJARVIS();
       alert('✅ Usuario autorizado creado. Ahora puedes asignarle permisos.');
     }
@@ -6988,7 +6999,7 @@
       usuariosConfianzaDB.forEach(function(u,idx){
         var p=u.permisos||{};
         var chk=function(key,label){return '<label class="jarvis-permission-toggle">'+label+' <input type="checkbox" '+(p[key]?'checked':'')+' onchange="cambiarPermisoUsuarioConfianzaJARVIS('+idx+',\''+key+'\',this.checked)"></label>';};
-        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+chk('verRutas','🛣️ Visualizar RUTAS')+'</div></div>';
+        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+chk('verRutas','🛣️ Visualizar RUTAS')+chk('verAlumnos','👥 Visualizar ALUMNOS')+'</div></div>';
       });
     }
 
@@ -8007,7 +8018,7 @@ function exigirPermisoAlumnos(clave,mensaje){
  if(usuarioActualTienePermisoAlumnos(clave))return true;
  alert(mensaje||'No tienes autorización para esta acción.');return false;
 }
-function exigirAccesoAlumnos(){if(!sesionActual){alert('Inicia sesión en JARVIS para acceder al seguimiento de alumnos.');abrirModalLogin();return false;}return true;}
+function exigirAccesoAlumnos(){if(!sesionActual){alert('Inicia sesión en JARVIS para acceder al seguimiento de alumnos.');abrirModalLogin();return false;}if(!puedeVisualizarAlumnosJARVIS()){alert('Tu cuenta no tiene permiso para visualizar ALUMNOS.');return false;}return true;}
 function cargarNodosSeguimientoAlumnos(){
   db.ref('jarvisData/seguimientoAlumnosDB').on('value',function(s){var v=s.val();seguimientoAlumnosDB=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);seguimientoAlumnosCargado=true;if(document.getElementById('vistaAlumnos').style.display==='block')renderizarSeguimientoAlumnos();});
   db.ref('jarvisData/seguimientoHistorialDB').on('value',function(s){var v=s.val();seguimientoHistorialDB=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);if(document.getElementById('vistaAlumnos').style.display==='block')renderizarSeguimientoAlumnos();});
@@ -8015,7 +8026,8 @@ function cargarNodosSeguimientoAlumnos(){
 }
 function guardarNodoAlumnos(nombre,valor){return db.ref('jarvisData/'+nombre).set(valor).catch(function(e){console.error(e);alert('No se pudo guardar el seguimiento en Firebase. Los registros actuales se mantienen.');throw e;});}
 function mostrarAlumnos(){
-  if(!exigirAccesoAlumnos())return;
+  if(!sesionActual){alert('🔐 ALUMNOS es un apartado restringido. Inicia sesión para solicitar acceso.');abrirModalLogin();return;}
+  if(!puedeVisualizarAlumnosJARVIS()){alert('⛔ Tu cuenta no tiene autorización para visualizar ALUMNOS. Solicita al Programador que habilite ese permiso.');return;}
   resetTabs();
   document.getElementById('vistaAlumnos').style.display='block';
   var btn=document.querySelector('#customNavTabsContainer button[data-jarvis-alumnos="1"]');if(btn)btn.classList.add('active');
