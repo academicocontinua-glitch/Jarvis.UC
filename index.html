@@ -1634,6 +1634,10 @@
 .alumnos-row-menu.open .alumnos-row-menu-content{display:block}
 .alumnos-row-menu-content button{width:100%;border:0;background:#fff;text-align:left;padding:9px;border-radius:6px;cursor:pointer}
 .alumnos-row-menu-content button.danger{color:#c62828}
+.alumnos-floating-menu{background:#fff;border:1px solid #e5dfef;border-radius:10px;box-shadow:0 10px 28px #20143a30;padding:6px;min-width:165px}
+.alumnos-floating-menu button{display:block;width:100%;border:0;background:#fff;text-align:left;padding:10px 11px;border-radius:7px;cursor:pointer;font:inherit;font-size:.82rem;color:#312b42;white-space:nowrap}
+.alumnos-floating-menu button:hover{background:#f5f1fb}
+.alumnos-floating-menu button.danger{color:#c62828}
 
 .alumnos-view{display:none;width:100%;max-width:1400px;margin:0 auto;padding:4px 0 28px;color:#17152f}
 .alumnos-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
@@ -8015,7 +8019,7 @@ function renderizarSeguimientoAlumnos(){
     var responsables={gestor:seguimientoConfigDB.gestor||'Elvis',finanzas1:seguimientoConfigDB.finanzas1||'Valeria A.',finanzas2:seguimientoConfigDB.finanzas2||'Franco'};
     var motivos=hist.filter(function(h){return h.motivo;}).map(function(h){return '<div style="margin-bottom:5px"><b>'+escapeAlumno(h.responsable||responsables[h.area]||'Responsable')+':</b> '+escapeAlumno(h.motivo)+'</div>';}).join('');
     var observaciones=hist.filter(function(h){return h.observacion;}).map(function(h){return '<div style="margin-bottom:5px"><b>'+escapeAlumno(h.responsable||responsables[h.area]||'Responsable')+':</b> '+escapeAlumno(h.observacion)+'</div>';}).join('');
-    return '<tr><td>'+((paginaSeguimientoAlumnos-1)*paginaTamanoAlumnos+i+1)+'</td><td>'+escapeAlumno(a.nombre)+'<div style="font-size:.65rem;color:#817b91;font-weight:400">'+escapeAlumno(a.programa)+'</div></td>'+cell('gestor',a)+cell('finanzas1',a)+cell('finanzas2',a)+'<td>'+ (motivos||'—') +'</td><td>'+ (observaciones||'—') +'</td><td class="alumnos-last">'+(upd.fecha?escapeAlumno(upd.fecha)+'<br>'+escapeAlumno(upd.hora)+'<br><small>'+escapeAlumno(upd.usuario||'')+'</small>':'—')+'</td><td><div class="alumnos-row-menu" id="menuAlumno_'+escapeAlumno(a.id)+'"><button class="alumnos-more" onclick="toggleMenuAlumno(\''+a.id+'\')" title="Opciones">•••</button><div class="alumnos-row-menu-content"><button onclick="verHistorialAlumno(\''+a.id+'\');cerrarMenuAlumno(\''+a.id+'\')">📋 Ver historial</button>'+(usuarioActualTienePermisoAlumnos('eliminarAlumnos')?'<button class="danger" onclick="eliminarAlumnoSeguimiento(\''+a.id+'\')">🗑️ Eliminar alumno</button>':'')+'</div></div></td></tr>';
+    return '<tr><td>'+((paginaSeguimientoAlumnos-1)*paginaTamanoAlumnos+i+1)+'</td><td>'+escapeAlumno(a.nombre)+'<div style="font-size:.65rem;color:#817b91;font-weight:400">'+escapeAlumno(a.programa)+'</div></td>'+cell('gestor',a)+cell('finanzas1',a)+cell('finanzas2',a)+'<td>'+ (motivos||'—') +'</td><td>'+ (observaciones||'—') +'</td><td class="alumnos-last">'+(upd.fecha?escapeAlumno(upd.fecha)+'<br>'+escapeAlumno(upd.hora)+'<br><small>'+escapeAlumno(upd.usuario||'')+'</small>':'—')+'</td><td><button class="alumnos-more" onclick="toggleMenuAlumno(\''+a.id+'\',this)" title="Opciones">•••</button></td></tr>';
   }).join('')||'<tr><td colspan="12" style="text-align:center;padding:28px;color:#777">No hay alumnos para mostrar.</td></tr>';
   document.getElementById('alumnosConteo').textContent='Mostrando '+subset.length+' de '+filtrados.length+' registros';
   document.getElementById('alumnosPagina').textContent=paginaSeguimientoAlumnos+' / '+paginas;
@@ -8029,7 +8033,10 @@ function guardarNuevoAlumno(){
  if(!nombre||!programa)return alert('Completa el nombre del alumno y el programa.');
  if(seguimientoAlumnosDB.some(function(a){return (a.nombre||'').trim().toLowerCase()===nombre.toLowerCase()&&(a.programa||'').trim().toLowerCase()===programa.toLowerCase()&&String(a.periodo||'2027')===periodo;}))return alert('Ya existe un registro para este alumno, programa y periodo.');
  var f=fechaAuditoriaAlumno(),a={id:'al_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),nombre:nombre,programa:programa,periodo:periodo,motivo:document.getElementById('nuevoAlumnoMotivo').value.trim(),observacion:document.getElementById('nuevoAlumnoObs').value.trim(),gestor:{contacto:false},finanzas1:{contacto:false},finanzas2:{contacto:false},creado:{fecha:f.fecha,hora:f.hora,usuario:usuarioAuditoriaAlumno()},ultimaActualizacion:{fecha:f.fecha,hora:f.hora,usuario:usuarioAuditoriaAlumno(),tipo:'ALTA'}};
- seguimientoAlumnosDB.push(a);guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB).then(function(){cerrarModalAlumnos('modalAlumnoNuevo');renderizarSeguimientoAlumnos();});
+ seguimientoAlumnosDB.push(a);
+ var motivoInicial=a.motivo||'',observacionInicial=a.observacion||'';
+ if(motivoInicial||observacionInicial){seguimientoHistorialDB.push({id:'hist_alta_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),alumnoId:a.id,alumno:a.nombre,programa:a.programa,area:'sistema',responsable:usuarioAuditoriaAlumno(),fecha:f.fecha,hora:f.hora,fechaIso:f.iso,resultado:'',motivo:motivoInicial,observacion:observacionInicial,usuario:usuarioAuditoriaAlumno(),tipo:'ALTA'});}
+ Promise.all([guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB),guardarNodoAlumnos('seguimientoHistorialDB',seguimientoHistorialDB)]).then(function(){cerrarModalAlumnos('modalAlumnoNuevo');renderizarSeguimientoAlumnos();});
 }
 function marcarContactoAlumno(id,k,checked){
  if(!exigirAccesoAlumnos()||!exigirPermisoAlumnos('editarAlumnos','Tu cuenta no tiene permiso para registrar contactos.'))return;
@@ -8065,10 +8072,30 @@ function guardarResultadoContactoAlumno(){
    guardarNodoAlumnos('seguimientoHistorialDB',seguimientoHistorialDB)
  ]).then(function(){cerrarModalAlumnos('modalAlumnoResultado');renderizarSeguimientoAlumnos();});
 }
-function verHistorialAlumno(id){var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a)return;var h=seguimientoHistorialDB.filter(function(x){return x.alumnoId===id;}).sort(function(x,y){return String(y.fechaIso||y.id).localeCompare(String(x.fechaIso||x.id));});document.getElementById('alumnosHistoriaTitulo').textContent='Historial · '+a.nombre;document.getElementById('alumnosHistoriaContenido').innerHTML=h.length?h.map(function(x){return '<div class="alumnos-history-item"><strong>'+escapeAlumno(x.responsable)+' · '+escapeAlumno(x.area==='gestor'?'Gestor':x.area==='finanzas1'?'Finanzas':'Finanzas')+'</strong><small>'+escapeAlumno(x.fecha)+' · '+escapeAlumno(x.hora)+' · '+escapeAlumno(x.usuario)+'</small><div>Resultado: <b style="color:'+(x.resultado==='SI'?'#15803d':'#dc2626')+'">'+(x.resultado==='SI'?'Sí respondió':'No respondió')+'</b></div><div>Motivo: '+escapeAlumno(x.motivo||'—')+'</div><div>Observación: '+escapeAlumno(x.observacion||'—')+'</div></div>';}).join(''):'<p style="color:#777">Todavía no hay contactos registrados.</p>';document.getElementById('modalAlumnoHistoria').style.display='flex';}
+function verHistorialAlumno(id){
+ var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a)return;
+ var h=seguimientoHistorialDB.filter(function(x){return x.alumnoId===id;}).sort(function(x,y){return String(y.fechaIso||y.id).localeCompare(String(x.fechaIso||x.id));});
+ document.getElementById('alumnosHistoriaTitulo').textContent='Historial · '+a.nombre;
+ document.getElementById('alumnosHistoriaContenido').innerHTML=h.length?h.map(function(x){
+   var esAlta=x.tipo==='ALTA',esContacto=x.tipo==='CONTACTO';
+   return '<div class="alumnos-history-item"><strong>'+escapeAlumno(esAlta?'Registro inicial':(x.responsable||'Responsable'))+' · '+escapeAlumno(esAlta?'Alta de alumno':x.area==='gestor'?'Gestor':x.area==='finanzas1'||x.area==='finanzas2'?'Finanzas':'Sistema')+'</strong><small>'+escapeAlumno(x.fecha||'')+' · '+escapeAlumno(x.hora||'')+' · '+escapeAlumno(x.usuario||'')+'</small>'+(esContacto?'<div>Resultado: <b style="color:'+(x.resultado==='SI'?'#15803d':'#dc2626')+'">'+(x.resultado==='SI'?'Sí respondió':'No respondió')+'</b></div>':'')+'<div>Motivo: '+escapeAlumno(x.motivo||'—')+'</div><div>Observación: '+escapeAlumno(x.observacion||'—')+'</div></div>';
+ }).join(''):'<p style="color:#777">Todavía no hay registros en la bitácora.</p>';
+ document.getElementById('modalAlumnoHistoria').style.display='flex';
+}
 
-function toggleMenuAlumno(id){var m=document.getElementById('menuAlumno_'+id);if(!m)return;document.querySelectorAll('.alumnos-row-menu.open').forEach(function(x){if(x!==m)x.classList.remove('open');});m.classList.toggle('open');}
-function cerrarMenuAlumno(id){var m=document.getElementById('menuAlumno_'+id);if(m)m.classList.remove('open');}
+var menuAlumnoFlotante=null;
+function cerrarMenuAlumno(){if(menuAlumnoFlotante){menuAlumnoFlotante.remove();menuAlumnoFlotante=null;}}
+function toggleMenuAlumno(id,boton){
+ if(menuAlumnoFlotante){cerrarMenuAlumno();return;}
+ var rect=boton.getBoundingClientRect();
+ var menu=document.createElement('div');menu.className='alumnos-floating-menu';
+ menu.innerHTML='<button type="button" data-accion="historial">📋 Ver historial</button>'+(usuarioActualTienePermisoAlumnos('eliminarAlumnos')?'<button type="button" class="danger" data-accion="eliminar">🗑️ Eliminar alumno</button>':'');
+ menu.style.position='fixed';menu.style.zIndex='999999';menu.style.minWidth='165px';menu.style.right=Math.max(8,window.innerWidth-rect.right)+'px';menu.style.top=Math.min(window.innerHeight- menu.offsetHeight-8,rect.bottom+5)+'px';
+ menu.addEventListener('click',function(ev){var b=ev.target.closest('button[data-accion]');if(!b)return;var accion=b.getAttribute('data-accion');cerrarMenuAlumno();if(accion==='historial')verHistorialAlumno(id);if(accion==='eliminar')eliminarAlumnoSeguimiento(id);});
+ document.body.appendChild(menu);menu.style.top=Math.min(window.innerHeight-menu.getBoundingClientRect().height-8,rect.bottom+5)+'px';menuAlumnoFlotante=menu;
+ setTimeout(function(){document.addEventListener('click',cerrarMenuAlumno,{once:true});},0);
+}
+
 function eliminarAlumnoSeguimiento(id){
  if(!exigirPermisoAlumnos('eliminarAlumnos','Tu cuenta no está autorizada para eliminar alumnos.'))return;
  var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a||a.eliminado)return;
