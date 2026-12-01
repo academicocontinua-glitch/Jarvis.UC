@@ -1626,7 +1626,47 @@
         margin-top: 16px;
       }
     }
-</style>
+
+/* JARVIS+ · SEGUIMIENTO DE ALUMNOS */
+.alumnos-view{display:none;width:100%;max-width:1400px;margin:0 auto;padding:4px 0 28px;color:#17152f}
+.alumnos-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.alumnos-head h1{font-size:clamp(1.45rem,3vw,2rem);color:#17152f;margin:0}
+.alumnos-head p{color:#62617a;font-size:.88rem;margin-top:4px}
+.alumnos-periodo{border:1px solid #dedbea;background:#fff;border-radius:10px;padding:11px 14px;color:#25223e;font-weight:600}
+.alumnos-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.alumnos-kpi{background:#fff;border:1px solid #e9e6f0;border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 10px #28204b0b}
+.alumnos-kpi-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:#f0eaff;color:#5128bd}
+.alumnos-kpi:nth-child(2) .alumnos-kpi-ico{background:#e9f9ef;color:#16a34a}.alumnos-kpi:nth-child(3) .alumnos-kpi-ico{background:#fff6df;color:#d99a0b}.alumnos-kpi:nth-child(4) .alumnos-kpi-ico{background:#fff0f0;color:#dc2626}
+.alumnos-kpi small{display:block;font-size:.75rem;color:#55536b}.alumnos-kpi strong{font-size:1.65rem;line-height:1.3;color:#17152f}.alumnos-kpi em{font-style:normal;font-size:.72rem;margin-left:5px;color:#64748b}
+.alumnos-toolbar{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(2,minmax(145px,.9fr)) auto auto;gap:10px;background:#fff;padding:12px;border:1px solid #e9e6f0;border-radius:13px;margin-bottom:14px}
+.alumnos-toolbar input,.alumnos-toolbar select,.alumnos-field{width:100%;min-width:0;padding:10px 12px;border:1px solid #dedbea;border-radius:9px;background:#fff;color:#28243f;font:inherit;font-size:.82rem;outline:none}
+.alumnos-toolbar input:focus,.alumnos-toolbar select:focus,.alumnos-field:focus{border-color:#6b35c5;box-shadow:0 0 0 3px #6b35c51a}
+.alumnos-btn{border:1px solid #dedbea;background:#fff;color:#25223e;padding:9px 13px;border-radius:9px;font-weight:600;font-size:.8rem;cursor:pointer;white-space:nowrap}
+.alumnos-btn.primary{background:#4e2ab8;border-color:#4e2ab8;color:#fff}.alumnos-btn:hover{filter:brightness(.97)}
+.alumnos-table-wrap{overflow:auto;background:#fff;border:1px solid #e8e4f0;border-radius:13px;box-shadow:0 3px 10px #28204b0a}
+.alumnos-table{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0}
+.alumnos-table th{background:#eee9fb;color:#211b3d;padding:10px 8px;font-size:.76rem;text-align:center;border-right:1px solid #e2dcef;border-bottom:1px solid #ddd6ed}
+.alumnos-table th.sub{background:#f5f2fc;font-size:.69rem}
+.alumnos-table td{padding:9px 8px;border-right:1px solid #eeeaf3;border-bottom:1px solid #eeeaf3;font-size:.75rem;vertical-align:middle;color:#25233a}
+.alumnos-table tr:last-child td{border-bottom:0}.alumnos-table td:first-child{text-align:center;font-weight:700;width:42px}.alumnos-table td:nth-child(2){font-weight:600;min-width:155px}
+.alumnos-table td:nth-child(9){min-width:150px}.alumnos-table td:nth-child(10){min-width:170px}.alumnos-table td:nth-child(11){min-width:115px;text-align:center}
+.alumnos-check{width:19px;height:19px;accent-color:#16a34a;cursor:pointer;vertical-align:middle}
+.alumnos-pill{display:inline-block;min-width:47px;text-align:center;border-radius:20px;padding:3px 9px;font-weight:700;font-size:.72rem;background:#f1f1f4;color:#777}
+.alumnos-pill.si{background:#dcfce7;color:#16803d}.alumnos-pill.no{background:#fee2e2;color:#c62828}
+.alumnos-pill.wait{background:#f1f1f4;color:#777}.alumnos-cell-center{text-align:center}
+.alumnos-last{font-size:.68rem;line-height:1.45;white-space:nowrap}
+.alumnos-more{border:1px solid #e4e0eb;background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer}
+.alumnos-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:13px 8px;color:#55536b;font-size:.69rem}
+.alumnos-legend span{display:flex;align-items:center;gap:5px}.alumnos-dot{width:13px;height:13px;border-radius:4px;display:inline-block;background:#16a34a}.alumnos-dot.gray{background:#e5e7eb}.alumnos-dot.red{background:#ef4444}
+.alumnos-pagination{display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:8px 0;color:#5b5870;font-size:.75rem}
+.alumnos-modal-bg{display:none;position:fixed;inset:0;background:#17132c88;z-index:12000;align-items:center;justify-content:center;padding:15px}
+.alumnos-modal{background:#fff;border-radius:16px;width:min(650px,96vw);max-height:90vh;overflow:auto;padding:20px;box-shadow:0 20px 60px #0003}
+.alumnos-modal h3{color:#34205f;margin-bottom:14px}.alumnos-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.alumnos-form-grid label{font-size:.76rem;font-weight:600;color:#514b64;display:block}.alumnos-form-grid label input,.alumnos-form-grid label select,.alumnos-form-grid label textarea{margin-top:5px}.alumnos-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.alumnos-history-item{border:1px solid #ebe7f1;border-radius:10px;padding:11px;margin:8px 0}.alumnos-history-item strong{color:#3f2581}.alumnos-history-item small{color:#777;display:block;margin:3px 0 6px}
+@media(max-width:900px){.alumnos-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.alumnos-toolbar{grid-template-columns:1fr 1fr}.alumnos-toolbar input{grid-column:1/-1}}
+@media(max-width:560px){.alumnos-kpis{gap:8px}.alumnos-kpi{padding:11px;gap:8px}.alumnos-kpi-ico{width:34px;height:34px}.alumnos-kpi strong{font-size:1.35rem}.alumnos-toolbar{grid-template-columns:1fr}.alumnos-toolbar input{grid-column:auto}.alumnos-form-grid{grid-template-columns:1fr}}
+
+  </style>
 </head>
 <body>
 
@@ -2496,6 +2536,49 @@
       </div>
     </div>
   </div>
+
+  
+<section class="alumnos-view" id="vistaAlumnos">
+  <div class="alumnos-head">
+    <div><h1>Seguimiento de Alumnos</h1><p>Registro, control y trazabilidad de comunicaciones</p></div>
+    <select class="alumnos-periodo" id="alumnosPeriodo" onchange="renderizarSeguimientoAlumnos()"><option value="2027">Gestión 2027</option><option value="2026">Gestión 2026</option><option value="2028">Gestión 2028</option></select>
+  </div>
+  <div class="alumnos-kpis" id="alumnosKpis"></div>
+  <div class="alumnos-toolbar">
+    <input id="alumnosBuscar" placeholder="⌕  Buscar alumno..." oninput="renderizarSeguimientoAlumnos()">
+    <select id="alumnosFiltroPrograma" onchange="renderizarSeguimientoAlumnos()"><option value="">Programa: Todos</option></select>
+    <select id="alumnosFiltroEstado" onchange="renderizarSeguimientoAlumnos()"><option value="">Estado: Todos</option><option value="PENDIENTE">Pendiente</option><option value="CONTACTADO">Contactado</option><option value="SIN_RESPUESTA">Sin respuesta</option></select>
+    <button class="alumnos-btn primary" onclick="renderizarSeguimientoAlumnos()"><i class="fa-solid fa-filter"></i> Filtrar</button>
+    <button class="alumnos-btn" onclick="exportarSeguimientoAlumnos()"><i class="fa-solid fa-download"></i> Exportar</button>
+    <button class="alumnos-btn primary" id="btnNuevoAlumno" onclick="abrirModalNuevoAlumno()"><i class="fa-solid fa-plus"></i> Agregar alumno</button>
+  </div>
+  <div class="alumnos-table-wrap"><table class="alumnos-table" id="tablaSeguimientoAlumnos">
+    <thead><tr><th rowspan="2">N.º</th><th rowspan="2">Alumno</th><th colspan="2">Encargado<br><small>(Gestor de seguimiento)</small></th><th colspan="2">Área de Finanzas<br><small>Valeria A.</small></th><th colspan="2">Área de Finanzas<br><small>Franco</small></th><th rowspan="2">Motivo de contacto</th><th rowspan="2">Observación</th><th rowspan="2">Última actualización</th><th rowspan="2"></th></tr>
+    <tr><th class="sub">Contacto</th><th class="sub">Resultado</th><th class="sub">Contacto</th><th class="sub">Resultado</th><th class="sub">Contacto</th><th class="sub">Resultado</th></tr></thead><tbody id="alumnosTbody"></tbody>
+  </table></div>
+  <div class="alumnos-legend">
+    <span><i class="alumnos-dot"></i> = Contacto realizado</span><span><i class="alumnos-dot gray"></i> = Sin contacto</span><span><b class="alumnos-pill si">Sí</b> = Alumno respondió</span><span><b class="alumnos-pill no">No</b> = Alumno no respondió</span><span><b class="alumnos-pill wait">-</b> = Sin registro</span>
+    <span id="alumnosConteo" style="margin-left:auto"></span>
+  </div>
+  <div class="alumnos-pagination"><button class="alumnos-btn" onclick="cambiarPaginaAlumnos(-1)">‹</button><span id="alumnosPagina">1</span><button class="alumnos-btn" onclick="cambiarPaginaAlumnos(1)">›</button></div>
+  <div id="alumnosAdminConfig" style="display:none;margin-top:12px"></div>
+</section>
+<div class="alumnos-modal-bg" id="modalAlumnoNuevo"><div class="alumnos-modal"><h3>Agregar alumno</h3><div class="alumnos-form-grid">
+<label>Nombre completo<input id="nuevoAlumnoNombre" class="alumnos-field" placeholder="Nombre y apellidos"></label>
+<label>Programa<input id="nuevoAlumnoPrograma" class="alumnos-field" list="alumnosListaProgramas" placeholder="Nombre del programa"><datalist id="alumnosListaProgramas"></datalist></label>
+<label>Periodo<select id="nuevoAlumnoPeriodo" class="alumnos-field"><option>2027</option><option>2026</option><option>2028</option></select></label>
+<label>Motivo inicial<input id="nuevoAlumnoMotivo" class="alumnos-field" placeholder="Motivo de contacto"></label>
+<label style="grid-column:1/-1">Observación inicial<textarea id="nuevoAlumnoObs" class="alumnos-field" rows="3"></textarea></label>
+</div><div class="alumnos-modal-actions"><button class="alumnos-btn" onclick="cerrarModalAlumnos('modalAlumnoNuevo')">Cancelar</button><button class="alumnos-btn primary" onclick="guardarNuevoAlumno()">Guardar alumno</button></div></div></div>
+<div class="alumnos-modal-bg" id="modalAlumnoHistoria"><div class="alumnos-modal"><h3 id="alumnosHistoriaTitulo">Historial de contacto</h3><div id="alumnosHistoriaContenido"></div><div class="alumnos-modal-actions"><button class="alumnos-btn" onclick="cerrarModalAlumnos('modalAlumnoHistoria')">Cerrar</button></div></div></div>
+<div class="alumnos-modal-bg" id="modalAlumnoResultado"><div class="alumnos-modal"><h3 id="alumnosResultadoTitulo">Registrar contacto</h3><div class="alumnos-form-grid">
+<label>Resultado<select id="alumnosResultado" class="alumnos-field"><option value="">Selecciona...</option><option value="SI">Sí, respondió</option><option value="NO">No respondió</option></select></label>
+<label>Motivo<input id="alumnosResultadoMotivo" class="alumnos-field"></label>
+<label style="grid-column:1/-1">Observación<textarea id="alumnosResultadoObs" class="alumnos-field" rows="3"></textarea></label>
+</div><div class="alumnos-modal-actions"><button class="alumnos-btn" onclick="cerrarModalAlumnos('modalAlumnoResultado')">Cancelar</button><button class="alumnos-btn primary" onclick="guardarResultadoContactoAlumno()">Guardar contacto</button></div></div></div>
+<div class="alumnos-modal-bg" id="modalAlumnosConfig"><div class="alumnos-modal"><h3>Configuración de Seguimiento de Alumnos</h3><p style="font-size:.8rem;color:#666;margin-bottom:12px">Configuración del módulo. Los cambios no eliminan alumnos ni historiales.</p><div class="alumnos-form-grid">
+<label>Gestor de seguimiento<input id="cfgGestorAlumnos" class="alumnos-field"></label><label>Responsable Finanzas 1<input id="cfgFinanzas1" class="alumnos-field"></label><label>Responsable Finanzas 2<input id="cfgFinanzas2" class="alumnos-field"></label><label>Motivos (separados por |)<input id="cfgMotivosAlumnos" class="alumnos-field"></label>
+</div><div class="alumnos-modal-actions"><button class="alumnos-btn" onclick="cerrarModalAlumnos('modalAlumnosConfig')">Cancelar</button><button class="alumnos-btn primary" onclick="guardarConfigAlumnos()">Guardar configuración</button></div></div></div>
 
   <footer>
     JARVIS - Gestión Continua © 2026 | Conectado a la Nube Firebase
@@ -4686,7 +4769,8 @@
         btn.className = 'tab-btn';
         btn.textContent = item.label;
         btn.title = item.label + ' (módulo pendiente de habilitación)';
-        btn.onclick = function() { mostrarAvisoModuloPendienteJARVIS(item.label); };
+        btn.dataset.jarvisAlumnos = item.id === 'jarvis-alumnos' ? '1' : '0';
+        btn.onclick = function() { if(item.id === 'jarvis-alumnos') mostrarAlumnos(); else mostrarAvisoModuloPendienteJARVIS(item.label); };
         container.appendChild(btn);
       });
 
@@ -4796,6 +4880,7 @@
       document.getElementById('vistaAulas').style.display = 'none';
       document.getElementById('vistaBuscador').style.display = 'none';
       document.getElementById('vistaAdmin').style.display = 'none';
+      var vistaAlumnos = document.getElementById('vistaAlumnos'); if (vistaAlumnos) vistaAlumnos.style.display = 'none';
     }
 
     function mostrarInicio() {
@@ -7843,6 +7928,109 @@
 
     /* ---------- OVERRIDE VISUAL DE BOTONES / BADGES / RESPONSIVE ---------- */
 
+
+/* =========================================================
+   JARVIS+ · MÓDULO SEGUIMIENTO DE ALUMNOS
+   Nodos independientes: jarvisData/seguimientoAlumnosDB,
+   jarvisData/seguimientoHistorialDB y jarvisData/seguimientoConfigDB.
+   No modifica ni reemplaza los módulos existentes.
+   ========================================================= */
+var seguimientoAlumnosDB = [];
+var seguimientoHistorialDB = [];
+var seguimientoConfigDB = {gestor:'Elvis', finanzas1:'Valeria A.', finanzas2:'Franco', motivos:['Confirmación de pago','Actualización de deuda','Recordatorio de matrícula','Confirmación de inscripción','Seguimiento de pago']};
+var paginaSeguimientoAlumnos = 1, paginaTamanoAlumnos = 10, alumnoContactoActual = null, campoContactoActual = null;
+var seguimientoAlumnosCargado = false;
+function escapeAlumno(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function usuarioAuditoriaAlumno(){return sesionActual ? (sesionActual.displayName||sesionActual.username||'Usuario JARVIS') : 'Usuario';}
+function fechaAuditoriaAlumno(){var d=new Date();return {fecha:d.toLocaleDateString('es-PE'),hora:d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),iso:d.toISOString()};}
+function esProgramadorAlumnos(){return !!(esProgramador || (sesionActual && sesionActual.role==='PROGRAMADOR'));}
+function exigirAccesoAlumnos(){if(!sesionActual){alert('Inicia sesión en JARVIS para acceder al seguimiento de alumnos.');abrirModalLogin();return false;}return true;}
+function cargarNodosSeguimientoAlumnos(){
+  db.ref('jarvisData/seguimientoAlumnosDB').on('value',function(s){var v=s.val();seguimientoAlumnosDB=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);seguimientoAlumnosCargado=true;if(document.getElementById('vistaAlumnos').style.display==='block')renderizarSeguimientoAlumnos();});
+  db.ref('jarvisData/seguimientoHistorialDB').on('value',function(s){var v=s.val();seguimientoHistorialDB=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);if(document.getElementById('vistaAlumnos').style.display==='block')renderizarSeguimientoAlumnos();});
+  db.ref('jarvisData/seguimientoConfigDB').on('value',function(s){var v=s.val();if(v&&typeof v==='object')seguimientoConfigDB=Object.assign({},seguimientoConfigDB,v);});
+}
+function guardarNodoAlumnos(nombre,valor){return db.ref('jarvisData/'+nombre).set(valor).catch(function(e){console.error(e);alert('No se pudo guardar el seguimiento en Firebase. Los registros actuales se mantienen.');throw e;});}
+function mostrarAlumnos(){
+  if(!exigirAccesoAlumnos())return;
+  resetTabs();
+  document.getElementById('vistaAlumnos').style.display='block';
+  var btn=document.querySelector('#customNavTabsContainer button[data-jarvis-alumnos="1"]');if(btn)btn.classList.add('active');
+  document.getElementById('btnNuevoAlumno').style.display=esProgramadorAlumnos()?'inline-flex':'none';
+  if(esProgramadorAlumnos())document.getElementById('alumnosAdminConfig').innerHTML='<button class="alumnos-btn" onclick="abrirConfigAlumnos()"><i class="fa-solid fa-gear"></i> Configuración del módulo</button>';
+  else document.getElementById('alumnosAdminConfig').innerHTML='';
+  renderizarSeguimientoAlumnos();
+}
+function estadoContactoAlumno(a){var checks=['gestor','finanzas1','finanzas2'];var realizados=checks.some(function(k){return a[k]&&a[k].contacto;});var responded=checks.some(function(k){return a[k]&&a[k].contacto&&a[k].resultado==='SI';});var noResp=checks.some(function(k){return a[k]&&a[k].contacto&&a[k].resultado==='NO';});return responded?'CONTACTADO':(realizados&&noResp?'SIN_RESPUESTA':'PENDIENTE');}
+function porcentajeAlumnos(n,d){return d?Math.round(n/d*1000)/10:0;}
+function renderizarSeguimientoAlumnos(){
+  var tbody=document.getElementById('alumnosTbody');if(!tbody)return;
+  var periodo=(document.getElementById('alumnosPeriodo')||{}).value||'2027';
+  var q=((document.getElementById('alumnosBuscar')||{}).value||'').toLowerCase();
+  var fp=(document.getElementById('alumnosFiltroPrograma')||{}).value||'';
+  var fe=(document.getElementById('alumnosFiltroEstado')||{}).value||'';
+  var all=seguimientoAlumnosDB.filter(function(a){return String(a.periodo||'2027')===periodo;});
+  var programas=[...new Set(all.map(function(a){return a.programa||'';}).filter(Boolean))].sort();
+  var sel=document.getElementById('alumnosFiltroPrograma'),actual=sel.value;
+  if(sel.options.length!==programas.length+1){sel.innerHTML='<option value="">Programa: Todos</option>'+programas.map(function(x){return '<option value="'+escapeAlumno(x)+'">'+escapeAlumno(x)+'</option>';}).join('');sel.value=actual;}
+  var dl=document.getElementById('alumnosListaProgramas');if(dl)dl.innerHTML=programas.map(function(x){return '<option value="'+escapeAlumno(x)+'">';}).join('');
+  var filtrados=all.filter(function(a){return (!q||(a.nombre||'').toLowerCase().includes(q)||(a.programa||'').toLowerCase().includes(q))&&(!fp||a.programa===fp)&&(!fe||estadoContactoAlumno(a)===fe);});
+  var contactados=all.filter(function(a){return estadoContactoAlumno(a)==='CONTACTADO';}).length;
+  var sin=all.filter(function(a){return estadoContactoAlumno(a)==='SIN_RESPUESTA';}).length;
+  var pend=all.length-contactados-sin;
+  document.getElementById('alumnosKpis').innerHTML='<div class="alumnos-kpi"><span class="alumnos-kpi-ico"><i class="fa-solid fa-users"></i></span><div><small>Total de alumnos</small><strong>'+all.length+'</strong></div></div><div class="alumnos-kpi"><span class="alumnos-kpi-ico"><i class="fa-solid fa-phone"></i></span><div><small>Alumnos contactados</small><strong>'+contactados+'</strong><em>'+porcentajeAlumnos(contactados,all.length)+'%</em></div></div><div class="alumnos-kpi"><span class="alumnos-kpi-ico"><i class="fa-regular fa-clock"></i></span><div><small>Pendientes de contacto</small><strong>'+pend+'</strong><em>'+porcentajeAlumnos(pend,all.length)+'%</em></div></div><div class="alumnos-kpi"><span class="alumnos-kpi-ico"><i class="fa-solid fa-circle-exclamation"></i></span><div><small>Sin respuesta</small><strong>'+sin+'</strong><em>'+porcentajeAlumnos(sin,all.length)+'%</em></div></div>';
+  var paginas=Math.max(1,Math.ceil(filtrados.length/paginaTamanoAlumnos));paginaSeguimientoAlumnos=Math.min(paginaSeguimientoAlumnos,paginas);
+  var subset=filtrados.slice((paginaSeguimientoAlumnos-1)*paginaTamanoAlumnos,paginaSeguimientoAlumnos*paginaTamanoAlumnos);
+  function cell(k,id){var c=id[k]||{};return '<td class="alumnos-cell-center"><input class="alumnos-check" type="checkbox" '+(c.contacto?'checked':'')+' onchange="marcarContactoAlumno(\''+id.id+'\',\''+k+'\',this.checked)" aria-label="Contacto realizado"></td><td class="alumnos-cell-center"><span class="alumnos-pill '+(c.resultado==='SI'?'si':c.resultado==='NO'?'no':'wait')+'">'+(c.resultado==='SI'?'Sí':c.resultado==='NO'?'No':'-')+'</span>'+(c.contacto?'<button class="alumnos-more" title="Registrar resultado" onclick="abrirResultadoAlumno(\''+id.id+'\',\''+k+'\')">✎</button>':'')+'</td>';}
+  tbody.innerHTML=subset.map(function(a,i){var upd=a.ultimaActualizacion||{};return '<tr><td>'+((paginaSeguimientoAlumnos-1)*paginaTamanoAlumnos+i+1)+'</td><td>'+escapeAlumno(a.nombre)+'<div style="font-size:.65rem;color:#817b91;font-weight:400">'+escapeAlumno(a.programa)+'</div></td>'+cell('gestor',a)+cell('finanzas1',a)+cell('finanzas2',a)+'<td>'+escapeAlumno(a.motivo||'—')+'</td><td>'+escapeAlumno(a.observacion||'—')+'</td><td class="alumnos-last">'+(upd.fecha?escapeAlumno(upd.fecha)+'<br>'+escapeAlumno(upd.hora)+'<br><small>'+escapeAlumno(upd.usuario||'')+'</small>':'—')+'</td><td><button class="alumnos-more" onclick="verHistorialAlumno(\''+a.id+'\')" title="Ver historial">•••</button></td></tr>';}).join('')||'<tr><td colspan="12" style="text-align:center;padding:28px;color:#777">No hay alumnos para mostrar.</td></tr>';
+  document.getElementById('alumnosConteo').textContent='Mostrando '+subset.length+' de '+filtrados.length+' registros';
+  document.getElementById('alumnosPagina').textContent=paginaSeguimientoAlumnos+' / '+paginas;
+}
+function cambiarPaginaAlumnos(d){paginaSeguimientoAlumnos=Math.max(1,paginaSeguimientoAlumnos+d);renderizarSeguimientoAlumnos();}
+function cerrarModalAlumnos(id){document.getElementById(id).style.display='none';}
+function abrirModalNuevoAlumno(){if(!esProgramadorAlumnos())return alert('Solo el Programador puede incorporar alumnos.');['nuevoAlumnoNombre','nuevoAlumnoPrograma','nuevoAlumnoMotivo','nuevoAlumnoObs'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('nuevoAlumnoPeriodo').value=document.getElementById('alumnosPeriodo').value;document.getElementById('modalAlumnoNuevo').style.display='flex';}
+function guardarNuevoAlumno(){
+ if(!esProgramadorAlumnos())return;
+ var nombre=document.getElementById('nuevoAlumnoNombre').value.trim(),programa=document.getElementById('nuevoAlumnoPrograma').value.trim(),periodo=document.getElementById('nuevoAlumnoPeriodo').value;
+ if(!nombre||!programa)return alert('Completa el nombre del alumno y el programa.');
+ if(seguimientoAlumnosDB.some(function(a){return (a.nombre||'').trim().toLowerCase()===nombre.toLowerCase()&&(a.programa||'').trim().toLowerCase()===programa.toLowerCase()&&String(a.periodo||'2027')===periodo;}))return alert('Ya existe un registro para este alumno, programa y periodo.');
+ var f=fechaAuditoriaAlumno(),a={id:'al_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),nombre:nombre,programa:programa,periodo:periodo,motivo:document.getElementById('nuevoAlumnoMotivo').value.trim(),observacion:document.getElementById('nuevoAlumnoObs').value.trim(),gestor:{contacto:false},finanzas1:{contacto:false},finanzas2:{contacto:false},creado:{fecha:f.fecha,hora:f.hora,usuario:usuarioAuditoriaAlumno()},ultimaActualizacion:{fecha:f.fecha,hora:f.hora,usuario:usuarioAuditoriaAlumno(),tipo:'ALTA'}};
+ seguimientoAlumnosDB.push(a);guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB).then(function(){cerrarModalAlumnos('modalAlumnoNuevo');renderizarSeguimientoAlumnos();});
+}
+function marcarContactoAlumno(id,k,checked){
+ if(!exigirAccesoAlumnos())return;
+ var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a)return;
+ a[k]=a[k]||{};a[k].contacto=checked;
+ if(!checked){a[k].resultado=null;a[k].ultimaActualizacion=null;}
+ else {a[k].fechaContacto=fechaAuditoriaAlumno();}
+ var f=fechaAuditoriaAlumno();a.ultimaActualizacion={fecha:f.fecha,hora:f.hora,usuario:usuarioAuditoriaAlumno(),tipo:'MARCAR_CONTACTO'};
+ seguimientoAlumnosDB=seguimientoAlumnosDB.slice();guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB).then(function(){renderizarSeguimientoAlumnos();});
+ if(checked){alumnoContactoActual=id;campoContactoActual=k;abrirResultadoAlumno(id,k);}
+}
+function abrirResultadoAlumno(id,k){var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a||!a[k]||!a[k].contacto)return alert('Primero marca la casilla de contacto realizado.');alumnoContactoActual=id;campoContactoActual=k;document.getElementById('alumnosResultadoTitulo').textContent='Contacto: '+a.nombre+' · '+(k==='gestor'?seguimientoConfigDB.gestor:k==='finanzas1'?seguimientoConfigDB.finanzas1:seguimientoConfigDB.finanzas2);document.getElementById('alumnosResultado').value=a[k].resultado||'';document.getElementById('alumnosResultadoMotivo').value=a.motivo||'';document.getElementById('alumnosResultadoObs').value=a.observacion||'';document.getElementById('modalAlumnoResultado').style.display='flex';}
+function guardarResultadoContactoAlumno(){
+ var a=seguimientoAlumnosDB.find(function(x){return x.id===alumnoContactoActual;});if(!a||!a[campoContactoActual]||!a[campoContactoActual].contacto)return alert('Marca el contacto antes de registrar el resultado.');
+ var resultado=document.getElementById('alumnosResultado').value;if(!resultado)return alert('Selecciona Sí o No.');
+ var f=fechaAuditoriaAlumno(),motivo=document.getElementById('alumnosResultadoMotivo').value.trim(),obs=document.getElementById('alumnosResultadoObs').value.trim(),actor=usuarioAuditoriaAlumno();
+ a[campoContactoActual].resultado=resultado;a[campoContactoActual].fechaContacto=f;
+ a.motivo=motivo;a.observacion=obs;a.ultimaActualizacion={fecha:f.fecha,hora:f.hora,usuario:actor,tipo:'RESULTADO_CONTACTO'};
+ seguimientoHistorialDB.push({id:'hist_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),alumnoId:a.id,alumno:a.nombre,programa:a.programa,area:campoContactoActual,responsable:campoContactoActual==='gestor'?seguimientoConfigDB.gestor:campoContactoActual==='finanzas1'?seguimientoConfigDB.finanzas1:seguimientoConfigDB.finanzas2,fecha:f.fecha,hora:f.hora,resultado:resultado,motivo:motivo,observacion:obs,usuario:actor,tipo:'CONTACTO'});
+ Promise.all([guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB),guardarNodoAlumnos('seguimientoHistorialDB',seguimientoHistorialDB)]).then(function(){cerrarModalAlumnos('modalAlumnoResultado');renderizarSeguimientoAlumnos();});
+}
+function verHistorialAlumno(id){var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a)return;var h=seguimientoHistorialDB.filter(function(x){return x.alumnoId===id;}).sort(function(x,y){return String(y.id).localeCompare(String(x.id));});document.getElementById('alumnosHistoriaTitulo').textContent='Historial · '+a.nombre;document.getElementById('alumnosHistoriaContenido').innerHTML=h.length?h.map(function(x){return '<div class="alumnos-history-item"><strong>'+escapeAlumno(x.responsable)+' · '+escapeAlumno(x.area==='gestor'?'Gestor':x.area==='finanzas1'?'Finanzas':'Finanzas')+'</strong><small>'+escapeAlumno(x.fecha)+' · '+escapeAlumno(x.hora)+' · '+escapeAlumno(x.usuario)+'</small><div>Resultado: <b style="color:'+(x.resultado==='SI'?'#15803d':'#dc2626')+'">'+(x.resultado==='SI'?'Sí respondió':'No respondió')+'</b></div><div>Motivo: '+escapeAlumno(x.motivo||'—')+'</div><div>Observación: '+escapeAlumno(x.observacion||'—')+'</div></div>';}).join(''):'<p style="color:#777">Todavía no hay contactos registrados.</p>';document.getElementById('modalAlumnoHistoria').style.display='flex';}
+function exportarSeguimientoAlumnos(){
+ var periodo=document.getElementById('alumnosPeriodo').value,rows=seguimientoAlumnosDB.filter(function(a){return String(a.periodo||'2027')===periodo;});
+ var headers=['Alumno','Programa','Periodo','Gestor contacto','Gestor resultado','Finanzas Valeria contacto','Finanzas Valeria resultado','Finanzas Franco contacto','Finanzas Franco resultado','Motivo','Observación','Última actualización','Usuario'];
+ var data=rows.map(function(a){var u=a.ultimaActualizacion||{};return [a.nombre,a.programa,a.periodo,a.gestor&&a.gestor.contacto?'Sí':'No',a.gestor&&a.gestor.resultado||'',a.finanzas1&&a.finanzas1.contacto?'Sí':'No',a.finanzas1&&a.finanzas1.resultado||'',a.finanzas2&&a.finanzas2.contacto?'Sí':'No',a.finanzas2&&a.finanzas2.resultado||'',a.motivo,a.observacion,u.fecha+' '+u.hora,u.usuario];});
+ var csv=[headers].concat(data).map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');
+ var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Seguimiento_Alumnos_'+periodo+'.csv';a.click();URL.revokeObjectURL(url);
+}
+function abrirConfigAlumnos(){if(!esProgramadorAlumnos())return;document.getElementById('cfgGestorAlumnos').value=seguimientoConfigDB.gestor||'Elvis';document.getElementById('cfgFinanzas1').value=seguimientoConfigDB.finanzas1||'Valeria A.';document.getElementById('cfgFinanzas2').value=seguimientoConfigDB.finanzas2||'Franco';document.getElementById('cfgMotivosAlumnos').value=(seguimientoConfigDB.motivos||[]).join(' | ');document.getElementById('modalAlumnosConfig').style.display='flex';}
+function guardarConfigAlumnos(){if(!esProgramadorAlumnos())return;seguimientoConfigDB={gestor:document.getElementById('cfgGestorAlumnos').value.trim()||'Elvis',finanzas1:document.getElementById('cfgFinanzas1').value.trim()||'Valeria A.',finanzas2:document.getElementById('cfgFinanzas2').value.trim()||'Franco',motivos:document.getElementById('cfgMotivosAlumnos').value.split('|').map(function(x){return x.trim();}).filter(Boolean)};guardarNodoAlumnos('seguimientoConfigDB',seguimientoConfigDB).then(function(){cerrarModalAlumnos('modalAlumnosConfig');renderizarSeguimientoAlumnos();});}
+
+
+    // Inicialización independiente del módulo de alumnos: no toca otros nodos.
+    cargarNodosSeguimientoAlumnos();
 </script>
 </body>
 </html>
