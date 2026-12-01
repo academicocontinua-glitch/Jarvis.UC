@@ -1628,6 +1628,13 @@
     }
 
 /* JARVIS+ · SEGUIMIENTO DE ALUMNOS */
+.alumnos-pencil{margin-left:7px;border:1px solid #d8cdec;background:#fff;color:#4e2ab8;border-radius:6px;padding:2px 7px;cursor:pointer}
+.alumnos-row-menu{position:relative;display:inline-block}
+.alumnos-row-menu-content{display:none;position:absolute;right:0;top:27px;z-index:50;min-width:150px;background:#fff;border:1px solid #e5dfef;border-radius:9px;box-shadow:0 8px 22px #20143a20;padding:5px}
+.alumnos-row-menu.open .alumnos-row-menu-content{display:block}
+.alumnos-row-menu-content button{width:100%;border:0;background:#fff;text-align:left;padding:9px;border-radius:6px;cursor:pointer}
+.alumnos-row-menu-content button.danger{color:#c62828}
+
 .alumnos-view{display:none;width:100%;max-width:1400px;margin:0 auto;padding:4px 0 28px;color:#17152f}
 .alumnos-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .alumnos-head h1{font-size:clamp(1.45rem,3vw,2rem);color:#17152f;margin:0}
@@ -2166,6 +2173,10 @@
           <input id="confianzaPasswordInput" class="input-field" type="password" placeholder="Contraseña">
           <input id="confianzaSedeInput" class="input-field" placeholder="Sede / Área (opcional)">
         </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#F8F5FC;border:1px solid var(--border-color);border-radius:9px;">
+          <label><input type="checkbox" id="confianzaPermisoEditarAlumnos"> ✏️ Permitir editar / registrar contactos de alumnos</label>
+          <label><input type="checkbox" id="confianzaPermisoEliminarAlumnos"> 🗑️ Permitir eliminar alumnos</label>
+        </div>
         <button class="btn-save" onclick="crearUsuarioConfianzaJARVIS()">➕ Crear usuario autorizado</button>
         <div id="listaUsuariosConfianzaAdmin" style="margin-top:16px;"></div>
       </div>
@@ -2553,7 +2564,7 @@
     <button class="alumnos-btn primary" id="btnNuevoAlumno" onclick="abrirModalNuevoAlumno()"><i class="fa-solid fa-plus"></i> Agregar alumno</button>
   </div>
   <div class="alumnos-table-wrap"><table class="alumnos-table" id="tablaSeguimientoAlumnos">
-    <thead><tr><th rowspan="2">N.º</th><th rowspan="2">Alumno</th><th colspan="2" id="thAlumnosGestor">Encargado<br><small>(Gestor de seguimiento)</small></th><th colspan="2" id="thAlumnosFinanzas1">Área de Finanzas<br><small>Valeria A.</small></th><th colspan="2" id="thAlumnosFinanzas2">Área de Finanzas<br><small>Franco</small></th><th rowspan="2">Motivo de contacto</th><th rowspan="2">Observación</th><th rowspan="2">Última actualización</th><th rowspan="2"></th></tr>
+    <thead><tr><th rowspan="2">N.º</th><th rowspan="2">Alumno</th><th colspan="2" id="thAlumnosGestor">Encargado<br><small>(Gestor de seguimiento)</small><button class="alumnos-pencil" onclick="editarEncabezadoAlumno('gestor')" title="Editar" style="display:none">✎</button></th><th colspan="2" id="thAlumnosFinanzas1">Área de Finanzas<br><small>Valeria A.</small><button class="alumnos-pencil" onclick="editarEncabezadoAlumno('finanzas1')" title="Editar" style="display:none">✎</button></th><th colspan="2" id="thAlumnosFinanzas2">Área de Finanzas<br><small>Franco</small><button class="alumnos-pencil" onclick="editarEncabezadoAlumno('finanzas2')" title="Editar" style="display:none">✎</button></th><th rowspan="2">Motivo de contacto</th><th rowspan="2">Observación</th><th rowspan="2">Última actualización</th><th rowspan="2"></th></tr>
     <tr><th class="sub">Contacto</th><th class="sub">Resultado</th><th class="sub">Contacto</th><th class="sub">Resultado</th><th class="sub">Contacto</th><th class="sub">Resultado</th></tr></thead><tbody id="alumnosTbody"></tbody>
   </table></div>
   <div class="alumnos-legend">
@@ -6405,7 +6416,8 @@
         verBitacora:false, descargarBitacora:false,
         verCV:false, agregarCVs:false, verExcel:false,
         verHorarios:false, agregarHorarios:false, editarHorarios:false,
-        verAulas:false, crearReservas:false, editarReservas:false, aprobarReservas:false
+        verAulas:false, crearReservas:false, editarReservas:false, aprobarReservas:false,
+        editarAlumnos:false, eliminarAlumnos:false
       };
     }
 
@@ -6922,9 +6934,13 @@
       if(password.length<6) return alert('La contraseña debe tener al menos 6 caracteres.');
       var existe=(usuariosConfianzaDB||[]).some(function(u){return u.username.toLowerCase()===username.toLowerCase();}) || (cuentasSedeDB||[]).some(function(u){return u.username.toLowerCase()===username.toLowerCase();}) || username.toLowerCase()==='continua';
       if(existe) return alert('Ese usuario ya existe.');
-      var u={id:Date.now(),username:username,displayName:nombre,password:password,sede:sede||'TODAS',activo:true,permisos:permisosPredeterminadosUsuarioConfianzaJARVIS()};
+      var permisosNuevos=permisosPredeterminadosUsuarioConfianzaJARVIS();
+      permisosNuevos.editarAlumnos=!!document.getElementById('confianzaPermisoEditarAlumnos').checked;
+      permisosNuevos.eliminarAlumnos=!!document.getElementById('confianzaPermisoEliminarAlumnos').checked;
+      var u={id:Date.now(),username:username,displayName:nombre,password:password,sede:sede||'TODAS',activo:true,permisos:permisosNuevos};
       usuariosConfianzaDB.push(u); syncToCloud();
       ['confianzaUsuarioInput','confianzaNombreInput','confianzaPasswordInput','confianzaSedeInput'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;
       renderizarUsuariosConfianzaJARVIS();
       alert('✅ Usuario autorizado creado. Ahora puedes asignarle permisos.');
     }
@@ -6935,7 +6951,7 @@
       usuariosConfianzaDB.forEach(function(u,idx){
         var p=u.permisos||{};
         var chk=function(key,label){return '<label class="jarvis-permission-toggle">'+label+' <input type="checkbox" '+(p[key]?'checked':'')+' onchange="cambiarPermisoUsuarioConfianzaJARVIS('+idx+',\''+key+'\',this.checked)"></label>';};
-        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+'</div></div>';
+        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+'</div></div>';
       });
     }
 
@@ -7944,6 +7960,16 @@ function escapeAlumno(v){return String(v==null?'':v).replace(/[&<>"']/g,function
 function usuarioAuditoriaAlumno(){return sesionActual ? (sesionActual.displayName||sesionActual.username||'Usuario JARVIS') : 'Usuario';}
 function fechaAuditoriaAlumno(){var d=new Date();return {fecha:d.toLocaleDateString('es-PE'),hora:d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),iso:d.toISOString()};}
 function esProgramadorAlumnos(){return !!(esProgramador || (sesionActual && sesionActual.role==='PROGRAMADOR'));}
+function usuarioActualTienePermisoAlumnos(clave){
+ if(esProgramadorAlumnos())return true;
+ if(!sesionActual||sesionActual.role!=='CONFIANZA')return false;
+ var u=(usuariosConfianzaDB||[]).find(function(x){return x.username===sesionActual.username;});
+ return !!(u&&u.activo!==false&&u.permisos&&u.permisos[clave]===true);
+}
+function exigirPermisoAlumnos(clave,mensaje){
+ if(usuarioActualTienePermisoAlumnos(clave))return true;
+ alert(mensaje||'No tienes autorización para esta acción.');return false;
+}
 function exigirAccesoAlumnos(){if(!sesionActual){alert('Inicia sesión en JARVIS para acceder al seguimiento de alumnos.');abrirModalLogin();return false;}return true;}
 function cargarNodosSeguimientoAlumnos(){
   db.ref('jarvisData/seguimientoAlumnosDB').on('value',function(s){var v=s.val();seguimientoAlumnosDB=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);seguimientoAlumnosCargado=true;if(document.getElementById('vistaAlumnos').style.display==='block')renderizarSeguimientoAlumnos();});
@@ -7957,6 +7983,7 @@ function mostrarAlumnos(){
   document.getElementById('vistaAlumnos').style.display='block';
   var btn=document.querySelector('#customNavTabsContainer button[data-jarvis-alumnos="1"]');if(btn)btn.classList.add('active');
   document.getElementById('btnNuevoAlumno').style.display=esProgramadorAlumnos()?'inline-flex':'none';
+  document.querySelectorAll('#tablaSeguimientoAlumnos .alumnos-pencil').forEach(function(b){b.style.display=esProgramadorAlumnos()?'inline-block':'none';});
   if(esProgramadorAlumnos())document.getElementById('alumnosAdminConfig').innerHTML='<button class="alumnos-btn" onclick="abrirConfigAlumnos()"><i class="fa-solid fa-gear"></i> Configuración del módulo</button>';
   else document.getElementById('alumnosAdminConfig').innerHTML='';
   actualizarEncabezadosAlumnos();renderizarSeguimientoAlumnos();
@@ -7969,7 +7996,7 @@ function renderizarSeguimientoAlumnos(){
   var q=((document.getElementById('alumnosBuscar')||{}).value||'').toLowerCase();
   var fp=(document.getElementById('alumnosFiltroPrograma')||{}).value||'';
   var fe=(document.getElementById('alumnosFiltroEstado')||{}).value||'';
-  var all=seguimientoAlumnosDB.filter(function(a){return String(a.periodo||'2027')===periodo;});
+  var all=seguimientoAlumnosDB.filter(function(a){return !a.eliminado&&String(a.periodo||'2027')===periodo;});
   var programas=[...new Set(all.map(function(a){return a.programa||'';}).filter(Boolean))].sort();
   var sel=document.getElementById('alumnosFiltroPrograma'),actual=sel.value;
   if(sel.options.length!==programas.length+1){sel.innerHTML='<option value="">Programa: Todos</option>'+programas.map(function(x){return '<option value="'+escapeAlumno(x)+'">'+escapeAlumno(x)+'</option>';}).join('');sel.value=actual;}
@@ -7988,16 +8015,16 @@ function renderizarSeguimientoAlumnos(){
     var responsables={gestor:seguimientoConfigDB.gestor||'Elvis',finanzas1:seguimientoConfigDB.finanzas1||'Valeria A.',finanzas2:seguimientoConfigDB.finanzas2||'Franco'};
     var motivos=hist.filter(function(h){return h.motivo;}).map(function(h){return '<div style="margin-bottom:5px"><b>'+escapeAlumno(h.responsable||responsables[h.area]||'Responsable')+':</b> '+escapeAlumno(h.motivo)+'</div>';}).join('');
     var observaciones=hist.filter(function(h){return h.observacion;}).map(function(h){return '<div style="margin-bottom:5px"><b>'+escapeAlumno(h.responsable||responsables[h.area]||'Responsable')+':</b> '+escapeAlumno(h.observacion)+'</div>';}).join('');
-    return '<tr><td>'+((paginaSeguimientoAlumnos-1)*paginaTamanoAlumnos+i+1)+'</td><td>'+escapeAlumno(a.nombre)+'<div style="font-size:.65rem;color:#817b91;font-weight:400">'+escapeAlumno(a.programa)+'</div></td>'+cell('gestor',a)+cell('finanzas1',a)+cell('finanzas2',a)+'<td>'+ (motivos||'—') +'</td><td>'+ (observaciones||'—') +'</td><td class="alumnos-last">'+(upd.fecha?escapeAlumno(upd.fecha)+'<br>'+escapeAlumno(upd.hora)+'<br><small>'+escapeAlumno(upd.usuario||'')+'</small>':'—')+'</td><td><button class="alumnos-more" onclick="verHistorialAlumno(\''+a.id+'\')" title="Ver historial">•••</button></td></tr>';
+    return '<tr><td>'+((paginaSeguimientoAlumnos-1)*paginaTamanoAlumnos+i+1)+'</td><td>'+escapeAlumno(a.nombre)+'<div style="font-size:.65rem;color:#817b91;font-weight:400">'+escapeAlumno(a.programa)+'</div></td>'+cell('gestor',a)+cell('finanzas1',a)+cell('finanzas2',a)+'<td>'+ (motivos||'—') +'</td><td>'+ (observaciones||'—') +'</td><td class="alumnos-last">'+(upd.fecha?escapeAlumno(upd.fecha)+'<br>'+escapeAlumno(upd.hora)+'<br><small>'+escapeAlumno(upd.usuario||'')+'</small>':'—')+'</td><td><div class="alumnos-row-menu" id="menuAlumno_'+escapeAlumno(a.id)+'"><button class="alumnos-more" onclick="toggleMenuAlumno(\''+a.id+'\')" title="Opciones">•••</button><div class="alumnos-row-menu-content"><button onclick="verHistorialAlumno(\''+a.id+'\');cerrarMenuAlumno(\''+a.id+'\')">📋 Ver historial</button>'+(usuarioActualTienePermisoAlumnos('eliminarAlumnos')?'<button class="danger" onclick="eliminarAlumnoSeguimiento(\''+a.id+'\')">🗑️ Eliminar alumno</button>':'')+'</div></div></td></tr>';
   }).join('')||'<tr><td colspan="12" style="text-align:center;padding:28px;color:#777">No hay alumnos para mostrar.</td></tr>';
   document.getElementById('alumnosConteo').textContent='Mostrando '+subset.length+' de '+filtrados.length+' registros';
   document.getElementById('alumnosPagina').textContent=paginaSeguimientoAlumnos+' / '+paginas;
 }
 function cambiarPaginaAlumnos(d){paginaSeguimientoAlumnos=Math.max(1,paginaSeguimientoAlumnos+d);renderizarSeguimientoAlumnos();}
 function cerrarModalAlumnos(id){document.getElementById(id).style.display='none';}
-function abrirModalNuevoAlumno(){if(!esProgramadorAlumnos())return alert('Solo el Programador puede incorporar alumnos.');['nuevoAlumnoNombre','nuevoAlumnoPrograma','nuevoAlumnoMotivo','nuevoAlumnoObs'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('nuevoAlumnoPeriodo').value=document.getElementById('alumnosPeriodo').value;document.getElementById('modalAlumnoNuevo').style.display='flex';}
+function abrirModalNuevoAlumno(){if(!exigirPermisoAlumnos('editarAlumnos','Tu cuenta no tiene permiso para agregar alumnos.'))return;['nuevoAlumnoNombre','nuevoAlumnoPrograma','nuevoAlumnoMotivo','nuevoAlumnoObs'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('nuevoAlumnoPeriodo').value=document.getElementById('alumnosPeriodo').value;document.getElementById('modalAlumnoNuevo').style.display='flex';}
 function guardarNuevoAlumno(){
- if(!esProgramadorAlumnos())return;
+ if(!exigirPermisoAlumnos('editarAlumnos','Tu cuenta no tiene permiso para agregar alumnos.'))return;
  var nombre=document.getElementById('nuevoAlumnoNombre').value.trim(),programa=document.getElementById('nuevoAlumnoPrograma').value.trim(),periodo=document.getElementById('nuevoAlumnoPeriodo').value;
  if(!nombre||!programa)return alert('Completa el nombre del alumno y el programa.');
  if(seguimientoAlumnosDB.some(function(a){return (a.nombre||'').trim().toLowerCase()===nombre.toLowerCase()&&(a.programa||'').trim().toLowerCase()===programa.toLowerCase()&&String(a.periodo||'2027')===periodo;}))return alert('Ya existe un registro para este alumno, programa y periodo.');
@@ -8005,7 +8032,7 @@ function guardarNuevoAlumno(){
  seguimientoAlumnosDB.push(a);guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB).then(function(){cerrarModalAlumnos('modalAlumnoNuevo');renderizarSeguimientoAlumnos();});
 }
 function marcarContactoAlumno(id,k,checked){
- if(!exigirAccesoAlumnos())return;
+ if(!exigirAccesoAlumnos()||!exigirPermisoAlumnos('editarAlumnos','Tu cuenta no tiene permiso para registrar contactos.'))return;
  var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a)return;
  a[k]=a[k]||{};a[k].contacto=checked;
  if(!checked){a[k].resultado=null;a[k].ultimaActualizacion=null;}
@@ -8014,8 +8041,9 @@ function marcarContactoAlumno(id,k,checked){
  seguimientoAlumnosDB=seguimientoAlumnosDB.slice();guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB).then(function(){renderizarSeguimientoAlumnos();});
  if(checked){alumnoContactoActual=id;campoContactoActual=k;abrirResultadoAlumno(id,k);}
 }
-function abrirResultadoAlumno(id,k){var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a||!a[k]||!a[k].contacto)return alert('Primero marca la casilla de contacto realizado.');alumnoContactoActual=id;campoContactoActual=k;document.getElementById('alumnosResultadoTitulo').textContent='Contacto: '+a.nombre+' · '+(k==='gestor'?seguimientoConfigDB.gestor:k==='finanzas1'?seguimientoConfigDB.finanzas1:seguimientoConfigDB.finanzas2);document.getElementById('alumnosResultado').value=a[k].resultado||'';document.getElementById('alumnosResultadoMotivo').value=a.motivo||'';document.getElementById('alumnosResultadoObs').value=a.observacion||'';document.getElementById('modalAlumnoResultado').style.display='flex';}
+function abrirResultadoAlumno(id,k){if(!exigirPermisoAlumnos('editarAlumnos','Tu cuenta no tiene permiso para registrar contactos.'))return;var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a||!a[k]||!a[k].contacto)return alert('Primero marca la casilla de contacto realizado.');alumnoContactoActual=id;campoContactoActual=k;document.getElementById('alumnosResultadoTitulo').textContent='Contacto: '+a.nombre+' · '+(k==='gestor'?seguimientoConfigDB.gestor:k==='finanzas1'?seguimientoConfigDB.finanzas1:seguimientoConfigDB.finanzas2);document.getElementById('alumnosResultado').value=a[k].resultado||'';document.getElementById('alumnosResultadoMotivo').value=a.motivo||'';document.getElementById('alumnosResultadoObs').value=a.observacion||'';document.getElementById('modalAlumnoResultado').style.display='flex';}
 function guardarResultadoContactoAlumno(){
+ if(!exigirPermisoAlumnos('editarAlumnos','Tu cuenta no tiene permiso para registrar contactos.'))return;
  var a=seguimientoAlumnosDB.find(function(x){return x.id===alumnoContactoActual;});
  if(!a||!a[campoContactoActual]||!a[campoContactoActual].contacto)return alert('Marca el contacto antes de registrar el resultado.');
  var resultado=document.getElementById('alumnosResultado').value;
@@ -8038,12 +8066,36 @@ function guardarResultadoContactoAlumno(){
  ]).then(function(){cerrarModalAlumnos('modalAlumnoResultado');renderizarSeguimientoAlumnos();});
 }
 function verHistorialAlumno(id){var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a)return;var h=seguimientoHistorialDB.filter(function(x){return x.alumnoId===id;}).sort(function(x,y){return String(y.fechaIso||y.id).localeCompare(String(x.fechaIso||x.id));});document.getElementById('alumnosHistoriaTitulo').textContent='Historial · '+a.nombre;document.getElementById('alumnosHistoriaContenido').innerHTML=h.length?h.map(function(x){return '<div class="alumnos-history-item"><strong>'+escapeAlumno(x.responsable)+' · '+escapeAlumno(x.area==='gestor'?'Gestor':x.area==='finanzas1'?'Finanzas':'Finanzas')+'</strong><small>'+escapeAlumno(x.fecha)+' · '+escapeAlumno(x.hora)+' · '+escapeAlumno(x.usuario)+'</small><div>Resultado: <b style="color:'+(x.resultado==='SI'?'#15803d':'#dc2626')+'">'+(x.resultado==='SI'?'Sí respondió':'No respondió')+'</b></div><div>Motivo: '+escapeAlumno(x.motivo||'—')+'</div><div>Observación: '+escapeAlumno(x.observacion||'—')+'</div></div>';}).join(''):'<p style="color:#777">Todavía no hay contactos registrados.</p>';document.getElementById('modalAlumnoHistoria').style.display='flex';}
+
+function toggleMenuAlumno(id){var m=document.getElementById('menuAlumno_'+id);if(!m)return;document.querySelectorAll('.alumnos-row-menu.open').forEach(function(x){if(x!==m)x.classList.remove('open');});m.classList.toggle('open');}
+function cerrarMenuAlumno(id){var m=document.getElementById('menuAlumno_'+id);if(m)m.classList.remove('open');}
+function eliminarAlumnoSeguimiento(id){
+ if(!exigirPermisoAlumnos('eliminarAlumnos','Tu cuenta no está autorizada para eliminar alumnos.'))return;
+ var a=seguimientoAlumnosDB.find(function(x){return x.id===id;});if(!a||a.eliminado)return;
+ if(!confirm('¿Confirmas retirar a '+a.nombre+' del listado? Su historial y bitácora se conservarán.'))return;
+ var f=fechaAuditoriaAlumno(),actor=usuarioAuditoriaAlumno();
+ a.eliminado=true;a.eliminadoEn={fecha:f.fecha,hora:f.hora,fechaIso:f.iso,usuario:actor};
+ seguimientoHistorialDB.push({id:'hist_del_'+Date.now(),alumnoId:a.id,alumno:a.nombre,programa:a.programa,area:'sistema',responsable:'Sistema JARVIS',fecha:f.fecha,hora:f.hora,fechaIso:f.iso,resultado:'',motivo:'Registro retirado del listado',observacion:'Eliminación lógica autorizada por '+actor,usuario:actor,tipo:'ELIMINACION'});
+ Promise.all([guardarNodoAlumnos('seguimientoAlumnosDB',seguimientoAlumnosDB),guardarNodoAlumnos('seguimientoHistorialDB',seguimientoHistorialDB)]).then(renderizarSeguimientoAlumnos);
+}
 function exportarSeguimientoAlumnos(){
  var periodo=document.getElementById('alumnosPeriodo').value,rows=seguimientoAlumnosDB.filter(function(a){return String(a.periodo||'2027')===periodo;});
  var headers=['Alumno','Programa','Periodo','Gestor contacto','Gestor resultado','Finanzas Valeria contacto','Finanzas Valeria resultado','Finanzas Franco contacto','Finanzas Franco resultado','Motivo','Observación','Última actualización','Usuario'];
  var data=rows.map(function(a){var u=a.ultimaActualizacion||{};return [a.nombre,a.programa,a.periodo,a.gestor&&a.gestor.contacto?'Sí':'No',a.gestor&&a.gestor.resultado||'',a.finanzas1&&a.finanzas1.contacto?'Sí':'No',a.finanzas1&&a.finanzas1.resultado||'',a.finanzas2&&a.finanzas2.contacto?'Sí':'No',a.finanzas2&&a.finanzas2.resultado||'',a.motivo,a.observacion,u.fecha+' '+u.hora,u.usuario];});
  var csv=[headers].concat(data).map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');
  var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Seguimiento_Alumnos_'+periodo+'.csv';a.click();URL.revokeObjectURL(url);
+}
+
+function editarEncabezadoAlumno(tipo){
+ if(!esProgramadorAlumnos())return alert('Solo el Programador puede editar los encabezados.');
+ var tituloActual=tipo==='gestor'?(seguimientoConfigDB.tituloGestor||'Encargado (Gestor de seguimiento)'):(seguimientoConfigDB.tituloFinanzas||'Área de Finanzas');
+ var responsableActual=tipo==='gestor'?(seguimientoConfigDB.gestor||'Elvis'):tipo==='finanzas1'?(seguimientoConfigDB.finanzas1||'Valeria A.'):(seguimientoConfigDB.finanzas2||'Franco');
+ var titulo=prompt('Editar encabezado:',tituloActual);if(titulo===null)return;
+ var responsable=prompt('Editar nombre del responsable:',responsableActual);if(responsable===null)return;
+ if(!titulo.trim()||!responsable.trim())return alert('Los campos no pueden quedar vacíos.');
+ if(tipo==='gestor'){seguimientoConfigDB.tituloGestor=titulo.trim();seguimientoConfigDB.gestor=responsable.trim();}
+ else{seguimientoConfigDB.tituloFinanzas=titulo.trim();if(tipo==='finanzas1')seguimientoConfigDB.finanzas1=responsable.trim();else seguimientoConfigDB.finanzas2=responsable.trim();}
+ guardarNodoAlumnos('seguimientoConfigDB',seguimientoConfigDB).then(function(){actualizarEncabezadosAlumnos();renderizarSeguimientoAlumnos();});
 }
 function abrirConfigAlumnos(){
  if(!esProgramadorAlumnos())return;
@@ -8073,9 +8125,9 @@ function actualizarEncabezadosAlumnos(){
  var tg=escapeAlumno(seguimientoConfigDB.tituloGestor||'Encargado (Gestor de seguimiento)');
  var tf=escapeAlumno(seguimientoConfigDB.tituloFinanzas||'Área de Finanzas');
  var a=document.getElementById('thAlumnosGestor'),b=document.getElementById('thAlumnosFinanzas1'),c=document.getElementById('thAlumnosFinanzas2');
- if(a)a.innerHTML=tg+'<br><small>'+escapeAlumno(seguimientoConfigDB.gestor||'Elvis')+'</small>';
- if(b)b.innerHTML=tf+'<br><small>'+escapeAlumno(seguimientoConfigDB.finanzas1||'Valeria A.')+'</small>';
- if(c)c.innerHTML=tf+'<br><small>'+escapeAlumno(seguimientoConfigDB.finanzas2||'Franco')+'</small>';
+ if(a)a.innerHTML=tg+'<br><small>'+escapeAlumno(seguimientoConfigDB.gestor||'Elvis')+'</small><button class="alumnos-pencil" onclick="editarEncabezadoAlumno(\'gestor\')" style="display:'+(esProgramadorAlumnos()?'inline-block':'none')+'">✎</button>';
+ if(b)b.innerHTML=tf+'<br><small>'+escapeAlumno(seguimientoConfigDB.finanzas1||'Valeria A.')+'</small><button class="alumnos-pencil" onclick="editarEncabezadoAlumno(\'finanzas1\')" style="display:'+(esProgramadorAlumnos()?'inline-block':'none')+'">✎</button>';
+ if(c)c.innerHTML=tf+'<br><small>'+escapeAlumno(seguimientoConfigDB.finanzas2||'Franco')+'</small><button class="alumnos-pencil" onclick="editarEncabezadoAlumno(\'finanzas2\')" style="display:'+(esProgramadorAlumnos()?'inline-block':'none')+'">✎</button>';
 }
 
     // Inicialización independiente del módulo de alumnos: no toca otros nodos.
