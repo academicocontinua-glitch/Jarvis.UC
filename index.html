@@ -2180,6 +2180,7 @@
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#F8F5FC;border:1px solid var(--border-color);border-radius:9px;">
           <label><input type="checkbox" id="confianzaPermisoEditarAlumnos"> ✏️ Permitir editar / registrar contactos de alumnos</label>
           <label><input type="checkbox" id="confianzaPermisoEliminarAlumnos"> 🗑️ Permitir eliminar alumnos</label>
+          <label><input type="checkbox" id="confianzaPermisoVerRutas"> 🛣️ Permitir visualizar RUTAS</label>
         </div>
         <button class="btn-save" onclick="crearUsuarioConfianzaJARVIS()">➕ Crear usuario autorizado</button>
         <div id="listaUsuariosConfianzaAdmin" style="margin-top:16px;"></div>
@@ -4772,6 +4773,25 @@
       });
     }
 
+
+    function puedeVisualizarRutasJARVIS(){
+      if(esProgramador) return true;
+      if(!sesionActual) return false;
+      return usuarioConfianzaPuedeJARVIS('verRutas');
+    }
+
+    function abrirAccesoRutasJARVIS(){
+      if(!sesionActual && !esProgramador){
+        alert('🔐 Para visualizar RUTAS, primero debes iniciar sesión con una cuenta autorizada.');
+        return;
+      }
+      if(!puedeVisualizarRutasJARVIS()){
+        alert('⛔ Tu cuenta no tiene habilitado el permiso «Visualizar RUTAS». Solicita autorización al Programador.');
+        return;
+      }
+      mostrarAvisoModuloPendienteJARVIS('RUTAS');
+    }
+
     function renderizarCustomNavTabs() {
       var container = document.getElementById('customNavTabsContainer');
       if (!container) return;
@@ -4785,7 +4805,7 @@
         btn.textContent = item.label;
         btn.title = item.label + ' (módulo pendiente de habilitación)';
         btn.dataset.jarvisAlumnos = item.id === 'jarvis-alumnos' ? '1' : '0';
-        btn.onclick = function() { if(item.id === 'jarvis-alumnos') mostrarAlumnos(); else mostrarAvisoModuloPendienteJARVIS(item.label); };
+        btn.onclick = function() { if(item.id === 'jarvis-alumnos') mostrarAlumnos(); else if(item.id === 'jarvis-rutas') abrirAccesoRutasJARVIS(); else mostrarAvisoModuloPendienteJARVIS(item.label); };
         container.appendChild(btn);
       });
 
@@ -6421,7 +6441,7 @@
         verCV:false, agregarCVs:false, verExcel:false,
         verHorarios:false, agregarHorarios:false, editarHorarios:false,
         verAulas:false, crearReservas:false, editarReservas:false, aprobarReservas:false,
-        editarAlumnos:false, eliminarAlumnos:false
+        editarAlumnos:false, eliminarAlumnos:false, verRutas:false
       };
     }
 
@@ -6941,10 +6961,11 @@
       var permisosNuevos=permisosPredeterminadosUsuarioConfianzaJARVIS();
       permisosNuevos.editarAlumnos=!!document.getElementById('confianzaPermisoEditarAlumnos').checked;
       permisosNuevos.eliminarAlumnos=!!document.getElementById('confianzaPermisoEliminarAlumnos').checked;
+      permisosNuevos.verRutas=!!document.getElementById('confianzaPermisoVerRutas').checked;
       var u={id:Date.now(),username:username,displayName:nombre,password:password,sede:sede||'TODAS',activo:true,permisos:permisosNuevos};
       usuariosConfianzaDB.push(u); syncToCloud();
       ['confianzaUsuarioInput','confianzaNombreInput','confianzaPasswordInput','confianzaSedeInput'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;
+      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;document.getElementById('confianzaPermisoVerRutas').checked=false;
       renderizarUsuariosConfianzaJARVIS();
       alert('✅ Usuario autorizado creado. Ahora puedes asignarle permisos.');
     }
@@ -6955,7 +6976,7 @@
       usuariosConfianzaDB.forEach(function(u,idx){
         var p=u.permisos||{};
         var chk=function(key,label){return '<label class="jarvis-permission-toggle">'+label+' <input type="checkbox" '+(p[key]?'checked':'')+' onchange="cambiarPermisoUsuarioConfianzaJARVIS('+idx+',\''+key+'\',this.checked)"></label>';};
-        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+'</div></div>';
+        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+chk('verRutas','🛣️ Visualizar RUTAS')+'</div></div>';
       });
     }
 
