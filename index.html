@@ -4775,21 +4775,25 @@
 
 
     function puedeVisualizarRutasJARVIS(){
-      if(esProgramador) return true;
+      // Se exige sesión autenticada y permiso explícito.
       if(!sesionActual) return false;
-      return usuarioConfianzaPuedeJARVIS('verRutas');
+      if(sesionActual.role === 'PROGRAMADOR' || esProgramador) return true;
+      if(sesionActual.role !== 'CONFIANZA') return false;
+      return usuarioConfianzaPuedeJARVIS('verRutas') === true;
     }
 
     function abrirAccesoRutasJARVIS(){
-      if(!sesionActual && !esProgramador){
-        alert('🔐 Para visualizar RUTAS, primero debes iniciar sesión con una cuenta autorizada.');
-        return;
+      if(!sesionActual){
+        alert('🔐 RUTAS es un apartado restringido. Inicia sesión para solicitar acceso.');
+        abrirModalLogin();
+        return false;
       }
       if(!puedeVisualizarRutasJARVIS()){
-        alert('⛔ Tu cuenta no tiene habilitado el permiso «Visualizar RUTAS». Solicita autorización al Programador.');
-        return;
+        alert('⛔ Tu cuenta inició sesión, pero no tiene autorización para visualizar RUTAS. Solicita al Programador que habilite ese permiso.');
+        return false;
       }
       mostrarAvisoModuloPendienteJARVIS('RUTAS');
+      return true;
     }
 
     function renderizarCustomNavTabs() {
@@ -4803,9 +4807,14 @@
         btn.type = 'button';
         btn.className = 'tab-btn';
         btn.textContent = item.label;
-        btn.title = item.label + ' (módulo pendiente de habilitación)';
+        btn.title = item.id === 'jarvis-rutas' || String(item.label || '').trim().toUpperCase() === 'RUTAS' ? 'Acceso restringido: requiere iniciar sesión y autorización' : item.label + ' (módulo pendiente de habilitación)';
         btn.dataset.jarvisAlumnos = item.id === 'jarvis-alumnos' ? '1' : '0';
-        btn.onclick = function() { if(item.id === 'jarvis-alumnos') mostrarAlumnos(); else if(item.id === 'jarvis-rutas') abrirAccesoRutasJARVIS(); else mostrarAvisoModuloPendienteJARVIS(item.label); };
+        btn.onclick = function() {
+          var esRutas = item.id === 'jarvis-rutas' || String(item.label || '').trim().toUpperCase() === 'RUTAS';
+          if(esRutas){ abrirAccesoRutasJARVIS(); return; }
+          if(item.id === 'jarvis-alumnos'){ mostrarAlumnos(); return; }
+          mostrarAvisoModuloPendienteJARVIS(item.label);
+        };
         container.appendChild(btn);
       });
 
@@ -4815,7 +4824,10 @@
         btn.type = 'button';
         btn.className = 'tab-btn';
         btn.textContent = '🔗 ' + (item.label || 'Enlace');
-        btn.onclick = function() { abrirLinkWeb(item.link); };
+        btn.onclick = function() {
+          if(String(item.label || '').replace(/^🔗\s*/, '').trim().toUpperCase() === 'RUTAS'){ abrirAccesoRutasJARVIS(); return; }
+          abrirLinkWeb(item.link);
+        };
         container.appendChild(btn);
       });
     }
