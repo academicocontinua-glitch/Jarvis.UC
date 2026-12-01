@@ -2050,6 +2050,11 @@
         </div>
 
         <div id="listaPestañasAdminContainer"></div>
+
+        <hr style="margin:18px 0; border:none; border-top:1px solid var(--border-color);">
+        <h4 style="color:var(--primary-purple); margin-bottom:8px;">Administrar encabezados de navegación</h4>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Puedes ocultar encabezados de la barra o quitar los nuevos encabezados. Esta acción no elimina información almacenada en sus módulos.</p>
+        <div id="listaEncabezadosAdminContainer"></div>
       </div>
 
       <!-- SECCIÓN C: ETAPAS GLOBALES -->
@@ -2519,6 +2524,12 @@
     var excelLinksMaster = [];
     var infoLinksMaster = [];
     var customTabsMaster = [];
+    // Configuración exclusiva de encabezados de navegación; no contiene ni elimina datos de módulos.
+    var encabezadosOcultosMaster = [];
+    var encabezadosNuevosMaster = [
+      { id: 'jarvis-rutas', label: 'RUTAS' },
+      { id: 'jarvis-alumnos', label: 'ALUMNOS' }
+    ];
     var nombresEtapasMaster = [
       { id: 1, name: 'Idea' },
       { id: 2, name: 'Mercado' },
@@ -2723,6 +2734,15 @@
         excelLinksMaster = data.excelLinksMaster || [];
         infoLinksMaster = data.infoLinksMaster || [];
         customTabsMaster = data.customTabsMaster || [];
+        encabezadosOcultosMaster = Array.isArray(data.encabezadosOcultosMaster) ? data.encabezadosOcultosMaster : [];
+        if (Array.isArray(data.encabezadosNuevosMaster)) {
+          encabezadosNuevosMaster = data.encabezadosNuevosMaster;
+        } else {
+          encabezadosNuevosMaster = [
+            { id: 'jarvis-rutas', label: 'RUTAS' },
+            { id: 'jarvis-alumnos', label: 'ALUMNOS' }
+          ];
+        }
         nombresEtapasMaster = data.nombresEtapasMaster || nombresEtapasMaster;
         esquemaEtapasMaster = data.esquemaEtapasMaster || esquemaEtapasMaster;
         candidatosDB = data.candidatosDB || [];
@@ -2767,6 +2787,7 @@
         renderizarDropdownExcel();
         renderizarDropdownInfo();
         renderizarCustomNavTabs();
+        aplicarEncabezadosVisiblesJARVIS();
         renderBarraFiltroEtapas();
         
         if (document.getElementById('vistaProcesos').style.display === 'block') {
@@ -2804,6 +2825,7 @@
           renderizarAdminExcel();
           renderizarAdminInfo();
           renderizarAdminCustomTabs();
+          renderizarAdminEncabezadosJARVIS();
           renderizarAdminEtapasGlobales();
           renderizarConfigEtapas();
           renderizarAdminSedesAulas();
@@ -2827,6 +2849,8 @@
         };
         establecerEstadoNube({});
         nubeInicializada = true;
+        renderizarCustomNavTabs();
+        aplicarEncabezadosVisiblesJARVIS();
         protegerCatalogoSedesYAulas();
         asegurarCatalogoCuentasSede();
       }
@@ -4652,11 +4676,38 @@
 
     function renderizarCustomNavTabs() {
       var container = document.getElementById('customNavTabsContainer');
+      if (!container) return;
       container.innerHTML = '';
 
-      customTabsMaster.forEach(function(item) {
-        container.innerHTML += '<button class="tab-btn" onclick="abrirLinkWeb(\'' + item.link + '\')">🔗 ' + item.label + '</button>';
+      // Encabezados institucionales solicitados: por ahora son solo rótulos de navegación.
+      encabezadosNuevosMaster.forEach(function(item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn';
+        btn.textContent = item.label;
+        btn.title = item.label + ' (módulo pendiente de habilitación)';
+        btn.onclick = function() { mostrarAvisoModuloPendienteJARVIS(item.label); };
+        container.appendChild(btn);
       });
+
+      // Se conservan todos los accesos externos ya configurados por el Programador.
+      customTabsMaster.forEach(function(item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn';
+        btn.textContent = '🔗 ' + (item.label || 'Enlace');
+        btn.onclick = function() { abrirLinkWeb(item.link); };
+        container.appendChild(btn);
+      });
+    }
+
+    function mostrarAvisoModuloPendienteJARVIS(nombre) {
+      alert('El encabezado ' + nombre + ' ya está creado. Su contenido se habilitará cuando se desarrolle ese módulo.');
+    }
+
+    function aplicarEncabezadosVisiblesJARVIS() {
+      var btnCV = document.getElementById('btnBuscador');
+      if (btnCV) btnCV.style.display = encabezadosOcultosMaster.indexOf('btnBuscador') >= 0 ? 'none' : '';
     }
 
     function abrirLinkWeb(url) {
@@ -5034,6 +5085,7 @@
       renderizarAdminExcel();
       renderizarAdminInfo();
       renderizarAdminCustomTabs();
+      renderizarAdminEncabezadosJARVIS();
       renderizarAdminEtapasGlobales();
       renderizarConfigEtapas();
       renderizarAdminSedesAulas();
@@ -5220,6 +5272,83 @@
     function eliminarInfoLink(idx) {
       infoLinksMaster.splice(idx, 1);
       syncToCloud();
+    }
+
+    function renderizarAdminEncabezadosJARVIS() {
+      var container = document.getElementById('listaEncabezadosAdminContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      var cvOculto = encabezadosOcultosMaster.indexOf('btnBuscador') >= 0;
+      var filaCV = document.createElement('div');
+      filaCV.className = 'check-item';
+      var textoCV = document.createElement('div');
+      textoCV.innerHTML = '<strong>🔍 BUSCADOR DE CV</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">Encabezado institucional. Ocultarlo no elimina los candidatos registrados ni sus archivos.</span>';
+      var botonCV = document.createElement('button');
+      botonCV.className = cvOculto ? 'btn-save' : 'btn-danger';
+      botonCV.textContent = cvOculto ? '↩ Restaurar encabezado' : '✖ Quitar de la barra';
+      botonCV.onclick = function() { alternarEncabezadoFijoJARVIS('btnBuscador'); };
+      filaCV.appendChild(textoCV); filaCV.appendChild(botonCV); container.appendChild(filaCV);
+
+      if (encabezadosNuevosMaster.length) {
+        encabezadosNuevosMaster.forEach(function(item) {
+          var fila = document.createElement('div');
+          fila.className = 'check-item';
+          var texto = document.createElement('div');
+          var strong = document.createElement('strong');
+          strong.textContent = '▰ ' + item.label;
+          var nota = document.createElement('div');
+          nota.style.cssText = 'font-size:0.75rem;color:var(--text-muted);';
+          nota.textContent = 'Encabezado nuevo, sin contenido asociado por el momento.';
+          texto.appendChild(strong); texto.appendChild(document.createElement('br')); texto.appendChild(nota);
+          var boton = document.createElement('button');
+          boton.className = 'btn-danger';
+          boton.textContent = '✖ Quitar encabezado';
+          boton.onclick = function() { eliminarEncabezadoNuevoJARVIS(item.id); };
+          fila.appendChild(texto); fila.appendChild(boton); container.appendChild(fila);
+        });
+      }
+    }
+
+    function guardarConfiguracionEncabezadosJARVIS() {
+      if (!nubeInicializada || !db) {
+        alert('La conexión con Firebase todavía no está lista. Vuelve a intentarlo en unos segundos.');
+        return false;
+      }
+      // Actualiza exclusivamente estos dos campos nuevos. No toca cursos, CV, reservas, aulas ni otros datos.
+      db.ref('jarvisData').update({
+        encabezadosOcultosMaster: encabezadosOcultosMaster,
+        encabezadosNuevosMaster: encabezadosNuevosMaster
+      }).catch(function(error) {
+        console.error('JARVIS - No se pudo guardar la configuración de encabezados:', error);
+        alert('No se pudo guardar la configuración de encabezados. Los demás datos de Firebase no fueron modificados.');
+      });
+      return true;
+    }
+
+    function alternarEncabezadoFijoJARVIS(id) {
+      if (!esProgramador) return alert('Solo el Programador puede modificar los encabezados.');
+      var indice = encabezadosOcultosMaster.indexOf(id);
+      if (indice >= 0) {
+        encabezadosOcultosMaster.splice(indice, 1);
+      } else {
+        if (!confirm('¿Quitar BUSCADOR DE CV de la barra superior? Los registros de candidatos y sus datos permanecerán intactos.')) return;
+        encabezadosOcultosMaster.push(id);
+      }
+      if (!guardarConfiguracionEncabezadosJARVIS()) return;
+      aplicarEncabezadosVisiblesJARVIS();
+      renderizarAdminEncabezadosJARVIS();
+    }
+
+    function eliminarEncabezadoNuevoJARVIS(id) {
+      if (!esProgramador) return alert('Solo el Programador puede modificar los encabezados.');
+      var item = encabezadosNuevosMaster.find(function(x) { return x.id === id; });
+      if (!item) return;
+      if (!confirm('¿Quitar el encabezado ' + item.label + ' de la barra superior?')) return;
+      encabezadosNuevosMaster = encabezadosNuevosMaster.filter(function(x) { return x.id !== id; });
+      if (!guardarConfiguracionEncabezadosJARVIS()) return;
+      renderizarCustomNavTabs();
+      renderizarAdminEncabezadosJARVIS();
     }
 
     function renderizarAdminCustomTabs() {
