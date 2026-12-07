@@ -1692,6 +1692,11 @@
 .gantt-stages{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:9px;padding:12px 15px 15px;overflow-x:auto}.gantt-stage{border:1px solid #e9e3f0;border-radius:10px;padding:11px;min-width:150px;position:relative}.gantt-stage.green{border-top:4px solid #20a464}.gantt-stage.yellow{border-top:4px solid #e6ad27}.gantt-stage.red{border-top:4px solid #d94b4b}.gantt-stage.gray{border-top:4px solid #b8afc4}.gantt-stage-title{font-size:.78rem;font-weight:800;color:#392b53;min-height:34px}.gantt-stage-days{font-size:.68rem;color:#7e748c;margin:5px 0}.gantt-stage-dates{font-size:.69rem;color:#554a66;line-height:1.5}.gantt-stage-status{font-size:.68rem;font-weight:800;margin-top:7px}.gantt-stage button{width:100%;margin-top:9px;border:0;border-radius:7px;padding:8px 6px;background:#5630bd;color:#fff;font-size:.7rem;font-weight:800;cursor:pointer}.gantt-stage button:disabled{background:#d8d2e1;color:#71697d;cursor:not-allowed}.gantt-stage .gantt-done{background:#e6f6ec;color:#16834b}.gantt-history{border-top:1px solid #eee8f4;padding:10px 15px 13px}.gantt-history summary{cursor:pointer;color:#5c477f;font-weight:800;font-size:.76rem}.gantt-history-list{margin:9px 0 0;padding-left:17px;color:#756b82;font-size:.72rem;line-height:1.65}.gantt-history-list li{margin:3px 0}.gantt-empty{padding:28px;text-align:center;color:#827990}.gantt-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:12px;font-size:.72rem;color:#756b82}.gantt-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.gantt-dot.green{background:#20a464}.gantt-dot.yellow{background:#e6ad27}.gantt-dot.red{background:#d94b4b}.gantt-dot.gray{background:#b8afc4}
 .gantt-modal-bg{display:none;position:fixed;inset:0;background:#17102788;z-index:9999;align-items:center;justify-content:center;padding:16px}.gantt-modal{background:#fff;border-radius:15px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.gantt-modal h2{margin:0 0 15px;color:#39275c}.gantt-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.gantt-form label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:#655879;font-weight:700}.gantt-form .wide{grid-column:1/-1}.gantt-form textarea{min-height:70px;resize:vertical}.gantt-modal-note{font-size:.73rem;line-height:1.5;color:#756b82;background:#f7f4fb;border-radius:8px;padding:10px;margin-top:12px}.gantt-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 @media(max-width:760px){#ganttView{padding:14px 10px}.gantt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gantt-form{grid-template-columns:1fr}.gantt-form .wide{grid-column:auto}.gantt-stages{grid-template-columns:repeat(5,160px)}}.gantt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gantt-head-row,.gantt-row{grid-template-columns:190px minmax(640px,1fr)}.gantt-form{grid-template-columns:1fr}.gantt-form .wide{grid-column:auto}}
+
+/* GANTT: apertura propuesta y actividades paralelas */
+.gantt-execution-proposal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 15px;padding:11px 13px;background:#f5f1fc;border:1px solid #e6ddf4;border-radius:10px;color:#49356d;font-size:.78rem}
+.gantt-execution-proposal strong{color:#39245e}.gantt-execution-proposal input{border:1px solid #d9cfea;border-radius:7px;padding:6px 8px;color:#39245e;background:#fff}
+.gantt-stage-tasks{margin-top:10px;padding-top:8px;border-top:1px dashed #e6dfed}.gantt-task-item{display:flex;justify-content:space-between;gap:6px;align-items:flex-start;margin:5px 0;padding:7px;background:#f8f6fb;border-radius:7px;font-size:.68rem;color:#554a66}.gantt-task-item small{display:block;color:#827990;margin-top:3px}.gantt-task-actions{display:flex;gap:4px;flex-shrink:0}.gantt-task-actions button,.gantt-add-task{border:1px solid #ded5eb;background:#fff;color:#5630bd;border-radius:6px;padding:4px 6px;font-size:.65rem;font-weight:700;cursor:pointer}.gantt-add-task{width:100%;margin-top:7px;padding:7px}.gantt-task-done{color:#16834b;font-weight:800}.gantt-task-outside{border:1px solid #d94b4b;background:#fff3f3}
 </style>
 </head>
 <body>
@@ -2603,29 +2608,29 @@
       <label>Área / Equipo<input id="ganttArea" maxlength="80" placeholder="Ej. Educación Continua"></label>
       <label>Responsable general<input id="ganttOwner" maxlength="100" placeholder="Nombre del responsable"></label>
       <label>Fecha de inicio · Idea y docente<input id="ganttStart" type="date" required></label>
-      <label>Fecha de ejecución (manual)<input id="ganttExecution" type="date" required></label>
+      <label>Semana propuesta de apertura<input id="ganttExecutionProposal" type="text" readonly placeholder="Se calcula automáticamente"></label>
+      <label>Fecha fija de apertura (opcional)<input id="ganttExecution" type="date"><small style="font-weight:400;color:#766b83">Si no defines una fecha fija, JARVIS utilizará la fecha propuesta automáticamente.</small></label>
       <label class="wide">Observaciones iniciales<textarea id="ganttNotes" placeholder="Información adicional del programa"></textarea></label>
     </div>
-    <p class="gantt-modal-note">El flujo se generará automáticamente: Idea y docente (5 días hábiles) → Testing (15) → Piezas gráficas (5) → Comercialización (60) → Ejecución (fecha manual).</p>
+    <p class="gantt-modal-note">JARVIS calcula las fechas de cada etapa y propone automáticamente la semana de apertura. Puedes fijar una fecha definitiva si ya fue acordada con el docente.</p>
     <div class="gantt-modal-actions"><button class="gantt-btn" onclick="cerrarModalGantt()">Cancelar</button><button class="gantt-btn primary" onclick="guardarActividadGantt()">Guardar programa</button></div>
   </div>
 </div>
 
-<div class="gantt-modal-bg" id="ganttModal">
+
+<div class="gantt-modal-bg" id="ganttTaskModal">
   <div class="gantt-modal">
-    <h2 id="ganttModalTitle">Nueva actividad</h2>
-    <input type="hidden" id="ganttEditId">
+    <h2 id="ganttTaskModalTitle">Agregar actividad paralela</h2>
+    <input type="hidden" id="ganttTaskProgramId"><input type="hidden" id="ganttTaskStageId"><input type="hidden" id="ganttTaskId">
     <div class="gantt-form">
-      <label class="wide">Nombre de la actividad<input id="ganttName" maxlength="140" placeholder="Ej. Elaboración de fichas de programas" required></label>
-      <label>Área / Equipo<input id="ganttArea" maxlength="80" placeholder="Ej. Académico"></label>
-      <label>Responsable<input id="ganttOwner" maxlength="100" placeholder="Nombre del responsable"></label>
-      <label>Fecha de inicio<input id="ganttStart" type="date" required></label>
-      <label>Fecha de término<input id="ganttEnd" type="date" required></label>
-      <label>Tipo de actividad<select id="ganttType"><option value="blue">Alistamiento</option><option value="teal">Comercialización</option><option value="yellow">Evento / Hito</option><option value="gray">Acompañamiento</option><option value="red">Crítica</option></select></label>
-      <label>Avance (%)<input id="ganttProgress" type="number" min="0" max="100" value="0"></label>
-      <label class="wide">Descripción / notas<textarea id="ganttNotes" placeholder="Detalle, entregables o comentarios"></textarea></label>
+      <label class="wide">Nombre de la actividad<input id="ganttTaskName" maxlength="120" placeholder="Ej. Webinar / Capacitación / Supervisión de leads" required></label>
+      <label>Fecha de inicio<input id="ganttTaskStart" type="date" required></label>
+      <label>Fecha de término<input id="ganttTaskEnd" type="date" required></label>
+      <label class="wide">Responsable (opcional)<input id="ganttTaskOwner" maxlength="100" placeholder="Nombre del responsable"></label>
+      <label class="wide">Detalle / observación<textarea id="ganttTaskNotes" placeholder="Información adicional"></textarea></label>
     </div>
-    <div class="gantt-modal-actions"><button class="gantt-btn" onclick="cerrarModalGantt()">Cancelar</button><button class="gantt-btn primary" onclick="guardarActividadGantt()">Guardar actividad</button></div>
+    <p class="gantt-modal-note" id="ganttTaskRangeNote">La actividad debe estar dentro de las fechas de la etapa seleccionada.</p>
+    <div class="gantt-modal-actions"><button class="gantt-btn" onclick="cerrarModalTareaGantt()">Cancelar</button><button class="gantt-btn primary" onclick="guardarTareaGantt()">Guardar actividad</button></div>
   </div>
 </div>
 
@@ -8366,13 +8371,49 @@ function sumarDiasHabilesGantt(iso,cantidad){var d=fechaGanttLocal(iso),cont=0,l
 function siguienteDiaHabilGantt(iso){var d=fechaGanttLocal(iso),lim=0;do{d.setDate(d.getDate()+1);lim++;}while(!esDiaHabilGantt(d)&&lim<15);return isoGanttLocal(d);}
 function contarDiasHabilesGantt(desde,hasta){if(!desde||!hasta||hasta<desde)return 0;var d=fechaGanttLocal(desde),fin=fechaGanttLocal(hasta),n=0,lim=0;while(d<=fin&&lim<1000){if(esDiaHabilGantt(d))n++;d.setDate(d.getDate()+1);lim++;}return n;}
 function actorGantt(){return sesionActual?(sesionActual.displayName||sesionActual.username||sesionActual.user||'Usuario JARVIS'):'Usuario';}
-function crearEtapasGantt(inicio,ejecucion){var etapas=GANTT_ETAPAS_BASE.map(function(x){return {id:x.id,name:x.name,days:x.days,startDate:null,dueDate:null,completed:false,completedAt:null,completedBy:null};});etapas[0].startDate=inicio;etapas[0].dueDate=sumarDiasHabilesGantt(inicio,5);etapas[4].startDate=ejecucion;etapas[4].dueDate=ejecucion;return etapas;}
+function crearEtapasGantt(inicio,ejecucion){
+  var etapas=GANTT_ETAPAS_BASE.map(function(x){return {id:x.id,name:x.name,days:x.days,startDate:null,dueDate:null,completed:false,completedAt:null,completedBy:null,tasks:[]};});
+  var cursor=inicio;
+  etapas.forEach(function(st,i){
+    if(i===4)return;
+    st.startDate=cursor;st.dueDate=sumarDiasHabilesGantt(cursor,st.days);cursor=siguienteDiaHabilGantt(st.dueDate);
+  });
+  etapas[4].startDate=ejecucion||cursor;etapas[4].dueDate=ejecucion||cursor;
+  return etapas;
+}
 function normalizarEtapasGantt(p){
-  if(Array.isArray(p.stages)&&p.stages.length===5)return p.stages;
-  var stages=crearEtapasGantt(p.start,p.executionDate||p.end||p.start);
-  // Compatibilidad con los registros del GANTT anterior: no se borran ni se reescriben automáticamente.
+  var stages=Array.isArray(p.stages)?p.stages:[];
+  if(stages.length!==5)stages=crearEtapasGantt(p.start,p.executionDate||null);
+  stages.forEach(function(st,i){if(!Array.isArray(st.tasks))st.tasks=[];if(typeof st.completed!=='boolean')st.completed=false;});
+  if(!stages[4].startDate)stages[4].startDate=p.executionDate||fechaPropuestaEjecucionGantt(stages);
+  if(!stages[4].dueDate)stages[4].dueDate=stages[4].startDate;
+  p.stages=stages;return stages;
+}
+function fechaPropuestaEjecucionGantt(stages){
+  stages=stages||[];var comercial=stages[3];
+  if(!comercial||!comercial.dueDate)return '';
+  return siguienteDiaHabilGantt(comercial.dueDate);
+}
+function semanaPropuestaGantt(iso){
+  if(!iso)return 'Pendiente de cálculo';
+  var d=fechaGanttLocal(iso),day=d.getDay()||7;d.setDate(d.getDate()+4-day);
+  var first=new Date(d.getFullYear(),0,1),week=Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);
+  return 'Semana '+week+' · '+fechaGanttLocal(iso).toLocaleDateString('es-PE',{day:'2-digit',month:'long',year:'numeric'});
+}
+function recalcularEtapasDesdeGantt(p,desdeIndex,inicio){
+  var stages=normalizarEtapasGantt(p),cursor=inicio;
+  for(var i=desdeIndex;i<4;i++){
+    var st=stages[i];
+    if(i===desdeIndex && st.completed) { cursor=siguienteDiaHabilGantt(st.completedAt?(st.completedAt.slice(0,10)):isoGanttLocal(new Date())); continue; }
+    st.startDate=cursor;st.dueDate=sumarDiasHabilesGantt(cursor,st.days);
+    cursor=siguienteDiaHabilGantt(st.dueDate);
+  }
+  var suggested=fechaPropuestaEjecucionGantt(stages);
+  if(!p.executionDateFixed){p.executionDate=suggested;stages[4].startDate=suggested;stages[4].dueDate=suggested;}
+  else {stages[4].startDate=p.executionDate;stages[4].dueDate=p.executionDate;}
   return stages;
 }
+function tareasFueraDeRangoGantt(stage){return (stage.tasks||[]).filter(function(t){return t.startDate<stage.startDate||t.endDate>stage.dueDate;});}
 function fechaEstadoEtapaGantt(stage,index,program){
   if(stage.completed)return {key:'green',label:'Finalizada'};
   if(!stage.startDate)return {key:'gray',label:'En espera'};
@@ -8392,7 +8433,7 @@ function obtenerEstadoProgramaGantt(p){
 }
 function calcularProgresoGantt(p){
   var stages=normalizarEtapasGantt(p),total=GANTT_ETAPAS_BASE.reduce(function(a,x){return a+x.days;},0),avance=0,hoy=isoGanttLocal(new Date());
-  stages.forEach(function(st,i){var base=GANTT_ETAPAS_BASE[i].days;if(st.completed){avance+=base;return;}if(!st.startDate||i===4)return;var trans=contarDiasHabilesGantt(st.startDate,hoy);avance+=Math.min(base,Math.max(0,trans));});
+  stages.forEach(function(st,i){var base=GANTT_ETAPAS_BASE[i].days;if(st.completed){avance+=base;return;}if(!st.startDate)return;if(i===4){if(hoy>=st.startDate)avance+=1;return;}var trans=contarDiasHabilesGantt(st.startDate,hoy);avance+=Math.min(base,Math.max(0,trans));});
   return Math.min(100,Math.round(avance/total*100));
 }
 function escribirHistorialGantt(p,texto,fecha){if(!Array.isArray(p.history))p.history=[];p.history.push({date:new Date().toISOString(),actor:actorGantt(),text:texto,stageDate:fecha||null});}
@@ -8400,54 +8441,111 @@ function guardarRegistroGantt(p){return db.ref('jarvisData/ganttJarvisDB/'+p.id)
 function renderGanttJarvis(){
   var root=document.getElementById('ganttProgramsList');if(!root)return;
   var search=(document.getElementById('ganttSearch')?.value||'').toLowerCase(),filter=document.getElementById('ganttFilterStatus')?.value||'';
-  var programs=ganttJarvisDB.filter(function(p){return p.workflowVersion===2;}).filter(function(p){var state=obtenerEstadoProgramaGantt(p).label;return (!search||(p.name+' '+(p.owner||'')+' '+(p.area||'')).toLowerCase().includes(search))&&(!filter||state===filter);}).sort(function(a,b){return (a.start||'').localeCompare(b.start||'');});
-  var total=ganttJarvisDB.filter(function(p){return p.workflowVersion===2;}).length,done=programs.filter(function(p){return obtenerEstadoProgramaGantt(p).label==='Completado';}).length,late=programs.filter(function(p){return obtenerEstadoProgramaGantt(p).key==='red';}).length,active=programs.filter(function(p){return obtenerEstadoProgramaGantt(p).label!=='Completado';}).length;
-  document.getElementById('ganttKpis').innerHTML='<div class="gantt-kpi"><small>Programas registrados</small><strong>'+total+'</strong></div><div class="gantt-kpi"><small>En seguimiento</small><strong>'+active+'</strong></div><div class="gantt-kpi"><small>Completados</small><strong>'+done+'</strong></div><div class="gantt-kpi"><small>Programas con retraso</small><strong>'+late+'</strong></div>';
-  if(!programs.length){root.innerHTML='<div class="gantt-empty">'+(total?'No hay programas que coincidan con los filtros.':'Aún no hay programas registrados. Selecciona “Agregar programa” para iniciar el seguimiento.')+'</div>';return;}
+  var all=ganttJarvisDB.filter(function(p){return p.workflowVersion===2;});
+  var programs=all.filter(function(p){var state=obtenerEstadoProgramaGantt(p).label;return (!search||(p.name+' '+(p.owner||'')+' '+(p.area||'')).toLowerCase().includes(search))&&(!filter||state===filter);}).sort(function(a,b){return (a.start||'').localeCompare(b.start||'');});
+  var done=all.filter(function(p){return obtenerEstadoProgramaGantt(p).label==='Completado';}).length,late=all.filter(function(p){return obtenerEstadoProgramaGantt(p).key==='red';}).length,active=all.length-done;
+  document.getElementById('ganttKpis').innerHTML='<div class="gantt-kpi"><small>Programas registrados</small><strong>'+all.length+'</strong></div><div class="gantt-kpi"><small>En seguimiento</small><strong>'+active+'</strong></div><div class="gantt-kpi"><small>Completados</small><strong>'+done+'</strong></div><div class="gantt-kpi"><small>Programas con retraso</small><strong>'+late+'</strong></div>';
+  if(!programs.length){root.innerHTML='<div class="gantt-empty">'+(all.length?'No hay programas que coincidan con los filtros.':'Aún no hay programas registrados. Selecciona “Agregar programa” para iniciar el seguimiento.')+'</div>';return;}
   var canEdit=permisoGanttJarvis('editarGantt');
   root.innerHTML=programs.map(function(p){
-    var stages=normalizarEtapasGantt(p),state=obtenerEstadoProgramaGantt(p),progress=calcularProgresoGantt(p),hist=Array.isArray(p.history)?p.history:[];
-    var stageHtml=stages.map(function(st,i){var es=fechaEstadoEtapaGantt(st,i,p),isDone=!!st.completed,canComplete=canEdit&&!isDone&&!!st.startDate&&(i===0||stages[i-1].completed)&&(i!==4||st.startDate===p.executionDate);var dates=st.startDate?formatoGantt(st.startDate)+' – '+formatoGantt(st.dueDate):'Se activa al finalizar etapa anterior';
-      return '<div class="gantt-stage '+es.key+'"><div class="gantt-stage-title">'+(i+1)+'. '+escaparGantt(st.name)+'</div><div class="gantt-stage-days">'+(i===4?'Hito de 1 día · Fecha manual':st.days+' días hábiles')+'</div><div class="gantt-stage-dates">'+dates+'</div><div class="gantt-stage-status">'+es.label+'</div>'+(isDone?'<button class="gantt-done" disabled>✓ Finalizada</button>':(canEdit?'<button '+(!canComplete?'disabled':'')+' onclick="finalizarEtapaGantt(\''+escaparGantt(p.id)+'\','+i+')">Marcar finalizada</button>':'<button disabled>En seguimiento</button>'))+'</div>';
+    var stages=normalizarEtapasGantt(p),state=obtenerEstadoProgramaGantt(p),progress=calcularProgresoGantt(p),hist=Array.isArray(p.history)?p.history:[],suggested=fechaPropuestaEjecucionGantt(stages),opening=p.executionDateFixed?p.executionDate:suggested;
+    var stageHtml=stages.map(function(st,i){
+      var es=fechaEstadoEtapaGantt(st,i,p),isDone=!!st.completed,canComplete=canEdit&&!isDone&&!!st.startDate&&(i===0||stages[i-1].completed)&&(i!==4||isoGanttLocal(new Date())>=st.startDate);
+      var dates=st.startDate?formatoGantt(st.startDate)+' – '+formatoGantt(st.dueDate):'Se activa al finalizar etapa anterior';
+      var tasks=Array.isArray(st.tasks)?st.tasks:[];
+      var tasksHtml=tasks.map(function(t){var out=t.startDate<st.startDate||t.endDate>st.dueDate;return '<div class="gantt-task-item '+(out?'gantt-task-outside':'')+'"><div><strong>'+(t.completed?'✓ ':'')+escaparGantt(t.name)+'</strong><small>'+formatoGantt(t.startDate)+' – '+formatoGantt(t.endDate)+(t.owner?' · '+escaparGantt(t.owner):'')+'</small>'+(out?'<small style="color:#c33">Revisar: fuera del rango actual de la etapa</small>':'')+'</div>'+(canEdit?'<div class="gantt-task-actions"><button onclick="editarTareaGantt(\''+escaparGantt(p.id)+'\','+i+',\''+escaparGantt(t.id)+'\')">Editar</button><button onclick="eliminarTareaGantt(\''+escaparGantt(p.id)+'\','+i+',\''+escaparGantt(t.id)+'\')">×</button></div>':'')+'</div>';}).join('');
+      return '<div class="gantt-stage '+es.key+'"><div class="gantt-stage-title">'+(i+1)+'. '+escaparGantt(st.name)+'</div><div class="gantt-stage-days">'+(i===4?'Hito de apertura · Fecha propuesta':st.days+' días hábiles')+'</div><div class="gantt-stage-dates">'+dates+'</div><div class="gantt-stage-status">'+es.label+'</div>'+(isDone?'<button class="gantt-done" disabled>✓ Finalizada</button>':(canEdit?'<button '+(!canComplete?'disabled':'')+' onclick="finalizarEtapaGantt(\''+escaparGantt(p.id)+'\','+i+')">'+(i===4?'Marcar apertura realizada':'Marcar finalizada')+'</button>':'<button disabled>En seguimiento</button>'))+'<div class="gantt-stage-tasks">'+(tasksHtml||'<small style="color:#8a8195">Sin actividades paralelas</small>')+(canEdit&&i<4?'<button class="gantt-add-task" onclick="abrirModalTareaGantt(\''+escaparGantt(p.id)+'\','+i+')">＋ Agregar actividad paralela</button>':'')+'</div></div>';
     }).join('');
     var histHtml=hist.length?hist.slice().reverse().map(function(h){return '<li><strong>'+formatoGantt((h.date||'').slice(0,10))+'</strong> · '+escaparGantt(h.actor||'Usuario')+': '+escaparGantt(h.text)+'</li>';}).join(''):'<li>Sin movimientos registrados.</li>';
-    return '<article class="gantt-program-card"><div class="gantt-program-head"><div><div class="gantt-program-title">'+escaparGantt(p.name)+'</div><div class="gantt-program-sub">'+escaparGantt(p.area||'Sin área')+' · Responsable: '+escaparGantt(p.owner||'No asignado')+' · Inicio: '+formatoGantt(p.start)+' · Ejecución: '+formatoGantt(p.executionDate)+'</div></div><div class="gantt-program-actions"><span class="gantt-state '+state.key+'">'+state.label+'</span>'+(canEdit?'<button class="gantt-btn" onclick="editarProgramaGantt(\''+escaparGantt(p.id)+'\')">Editar</button><button class="gantt-btn" onclick="eliminarActividadGantt(\''+escaparGantt(p.id)+'\')">Eliminar</button>':'')+'</div></div><div class="gantt-total-progress"><div class="gantt-total-line"><span>Avance total del proceso</span><strong>'+progress+'%</strong></div><div class="gantt-progress"><span style="width:'+progress+'%"></span></div></div><div class="gantt-stages">'+stageHtml+'</div><details class="gantt-history"><summary>Bitácora de movimientos ('+hist.length+')</summary><ul class="gantt-history-list">'+histHtml+'</ul></details></article>';
+    var execHtml='<div class="gantt-execution-proposal"><strong>APERTURA PROPUESTA:</strong> '+escaparGantt(semanaPropuestaGantt(suggested))+' <span>·</span> <strong>Fecha fija:</strong> '+(p.executionDateFixed?formatoGantt(p.executionDate):'Sin fijar; se actualizará automáticamente')+(canEdit?'<button class="gantt-btn" onclick="fijarAperturaGantt(\''+escaparGantt(p.id)+'\')">'+(p.executionDateFixed?'Editar fecha fija':'Fijar fecha de apertura')+'</button>'+(p.executionDateFixed?'<button class="gantt-btn" onclick="quitarFechaFijaGantt(\''+escaparGantt(p.id)+'\')">Usar propuesta automática</button>':''):'')+'</div>';
+    return '<article class="gantt-program-card"><div class="gantt-program-head"><div><div class="gantt-program-title">'+escaparGantt(p.name)+'</div><div class="gantt-program-sub">'+escaparGantt(p.area||'Sin área')+' · Responsable: '+escaparGantt(p.owner||'No asignado')+' · Inicio: '+formatoGantt(p.start)+'</div></div><div class="gantt-program-actions"><span class="gantt-state '+state.key+'">'+state.label+'</span>'+(canEdit?'<button class="gantt-btn" onclick="editarProgramaGantt(\''+escaparGantt(p.id)+'\')">Editar</button><button class="gantt-btn" onclick="eliminarActividadGantt(\''+escaparGantt(p.id)+'\')">Eliminar</button>':'')+'</div></div><div class="gantt-total-progress"><div class="gantt-total-line"><span>Avance total del proceso</span><strong>'+progress+'%</strong></div><div class="gantt-progress"><span style="width:'+progress+'%"></span></div></div>'+execHtml+'<div class="gantt-stages">'+stageHtml+'</div><details class="gantt-history"><summary>Bitácora de movimientos ('+hist.length+')</summary><ul class="gantt-history-list">'+histHtml+'</ul></details></article>';
   }).join('');
 }
+function actualizarPropuestaModalGantt(){
+  var start=document.getElementById('ganttStart').value,field=document.getElementById('ganttExecutionProposal');
+  if(!start){field.value='';return;}
+  var st=crearEtapasGantt(start,null),suggested=fechaPropuestaEjecucionGantt(st);
+  field.value=semanaPropuestaGantt(suggested);
+}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='ganttStart')actualizarPropuestaModalGantt();});
 function abrirModalGantt(){
   if(!permisoGanttJarvis('editarGantt'))return alert('No tienes permiso para editar el GANTT.');
   document.getElementById('ganttModalTitle').textContent='Agregar programa al GANTT';
-  ['ganttEditId','ganttName','ganttArea','ganttOwner','ganttNotes'].forEach(function(id){document.getElementById(id).value='';});
-  document.getElementById('ganttStart').value=isoGanttLocal(new Date());document.getElementById('ganttExecution').value='';
+  ['ganttEditId','ganttName','ganttArea','ganttOwner','ganttNotes','ganttExecution'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('ganttStart').value=isoGanttLocal(new Date());actualizarPropuestaModalGantt();
   document.getElementById('ganttModal').style.display='flex';
 }
 function editarProgramaGantt(id){
   if(!permisoGanttJarvis('editarGantt'))return;var p=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!p)return;
-  document.getElementById('ganttModalTitle').textContent='Editar programa';document.getElementById('ganttEditId').value=p.id;document.getElementById('ganttName').value=p.name||'';document.getElementById('ganttArea').value=p.area||'';document.getElementById('ganttOwner').value=p.owner||'';document.getElementById('ganttStart').value=p.start||'';document.getElementById('ganttExecution').value=p.executionDate||'';document.getElementById('ganttNotes').value=p.notes||'';document.getElementById('ganttModal').style.display='flex';
+  document.getElementById('ganttModalTitle').textContent='Editar programa';document.getElementById('ganttEditId').value=p.id;document.getElementById('ganttName').value=p.name||'';document.getElementById('ganttArea').value=p.area||'';document.getElementById('ganttOwner').value=p.owner||'';document.getElementById('ganttStart').value=p.start||'';document.getElementById('ganttExecution').value=p.executionDateFixed?p.executionDate:'';document.getElementById('ganttNotes').value=p.notes||'';actualizarPropuestaModalGantt();document.getElementById('ganttModal').style.display='flex';
 }
 function cerrarModalGantt(){document.getElementById('ganttModal').style.display='none';}
 function guardarActividadGantt(){
   if(!permisoGanttJarvis('editarGantt'))return alert('No tienes permiso para editar el GANTT.');
-  var id=document.getElementById('ganttEditId').value,name=document.getElementById('ganttName').value.trim(),area=document.getElementById('ganttArea').value.trim(),owner=document.getElementById('ganttOwner').value.trim(),start=document.getElementById('ganttStart').value,execution=document.getElementById('ganttExecution').value,notes=document.getElementById('ganttNotes').value.trim();
-  if(!name||!start||!execution)return alert('Completa el nombre, la fecha de inicio y la fecha manual de ejecución.');
-  if(execution<start)return alert('La fecha de ejecución no puede ser anterior al inicio del programa.');
+  var id=document.getElementById('ganttEditId').value,name=document.getElementById('ganttName').value.trim(),area=document.getElementById('ganttArea').value.trim(),owner=document.getElementById('ganttOwner').value.trim(),start=document.getElementById('ganttStart').value,fixedExecution=document.getElementById('ganttExecution').value,notes=document.getElementById('ganttNotes').value.trim();
+  if(!name||!start)return alert('Completa el nombre del programa y la fecha de inicio.');
   var stamp=new Date().toISOString(),p;
-  if(id){p=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!p)return;var oldStart=p.start,oldExec=p.executionDate;if(oldStart!==start){alert('La fecha inicial no se puede modificar después de creado el flujo para conservar la trazabilidad.');return;}p.name=name;p.area=area;p.owner=owner;p.notes=notes;p.executionDate=execution;if(oldExec!==execution){var st=normalizarEtapasGantt(p);st[4].startDate=execution;st[4].dueDate=execution;escribirHistorialGantt(p,'Se actualizó la fecha programada de ejecución a '+formatoGantt(execution)+'.',execution);}else{escribirHistorialGantt(p,'Se actualizaron los datos generales del programa.');}}
-  else{ id='gantt_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);p={id:id,workflowVersion:2,name:name,area:area,owner:owner,start:start,executionDate:execution,notes:notes,stages:crearEtapasGantt(start,execution),history:[],createdAt:stamp,createdBy:actorGantt(),updatedAt:stamp};escribirHistorialGantt(p,'Programa incorporado al seguimiento automático. Fecha de inicio: '+formatoGantt(start)+'. Fecha de ejecución programada: '+formatoGantt(execution),start);}
+  if(id){
+    p=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!p)return;
+    if(p.start!==start){alert('La fecha inicial no se puede modificar después de creado el flujo para conservar la trazabilidad.');return;}
+    p.name=name;p.area=area;p.owner=owner;p.notes=notes;
+    var previousFixed=!!p.executionDateFixed;
+    p.executionDateFixed=!!fixedExecution;
+    if(fixedExecution){if(fixedExecution<start)return alert('La fecha fija de apertura no puede ser anterior al inicio del programa.');p.executionDate=fixedExecution;}
+    else {p.executionDate=fechaPropuestaEjecucionGantt(normalizarEtapasGantt(p));}
+    var stages=normalizarEtapasGantt(p);stages[4].startDate=p.executionDate;stages[4].dueDate=p.executionDate;
+    if(previousFixed!==p.executionDateFixed|| (fixedExecution&&p.executionDate!==fixedExecution))escribirHistorialGantt(p,p.executionDateFixed?'Se fijó la fecha de apertura en '+formatoGantt(p.executionDate)+'.':'La apertura volvió al cálculo automático.',p.executionDate);
+    else escribirHistorialGantt(p,'Se actualizaron los datos generales del programa.');
+  }else{
+    id='gantt_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    p={id:id,workflowVersion:2,name:name,area:area,owner:owner,start:start,executionDateFixed:!!fixedExecution,executionDate:fixedExecution||'',notes:notes,stages:crearEtapasGantt(start,null),history:[],createdAt:stamp,createdBy:actorGantt(),updatedAt:stamp};
+    var stagesNew=normalizarEtapasGantt(p);if(fixedExecution){if(fixedExecution<start)return alert('La fecha fija de apertura no puede ser anterior al inicio del programa.');stagesNew[4].startDate=fixedExecution;stagesNew[4].dueDate=fixedExecution;}else{p.executionDate=fechaPropuestaEjecucionGantt(stagesNew);stagesNew[4].startDate=p.executionDate;stagesNew[4].dueDate=p.executionDate;}
+    escribirHistorialGantt(p,'Programa incorporado al seguimiento automático. Inicio: '+formatoGantt(start)+'. Apertura propuesta: '+formatoGantt(p.executionDate),start);
+  }
   p.updatedAt=stamp;p.updatedBy=actorGantt();guardarRegistroGantt(p).then(function(){cerrarModalGantt();renderGanttJarvis();}).catch(function(e){console.error(e);alert('No se pudo guardar el programa en Firebase.');});
+}
+function fijarAperturaGantt(id){
+  if(!permisoGanttJarvis('editarGantt'))return;var p=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!p)return;
+  var suggested=fechaPropuestaEjecucionGantt(normalizarEtapasGantt(p)),value=prompt('Fecha fija de apertura (AAAA-MM-DD).\nFecha sugerida automáticamente: '+suggested,suggested);
+  if(value===null)return;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)||value<p.start)return alert('Ingresa una fecha válida, igual o posterior al inicio del programa.');
+  p.executionDateFixed=true;p.executionDate=value;var st=normalizarEtapasGantt(p);st[4].startDate=value;st[4].dueDate=value;escribirHistorialGantt(p,'Se fijó la apertura del programa para '+formatoGantt(value)+'.',value);p.updatedAt=new Date().toISOString();p.updatedBy=actorGantt();guardarRegistroGantt(p).then(renderGanttJarvis).catch(function(){alert('No se pudo guardar la fecha fija.');});
+}
+function quitarFechaFijaGantt(id){
+  if(!permisoGanttJarvis('editarGantt'))return;var p=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!p)return;
+  p.executionDateFixed=false;p.executionDate=fechaPropuestaEjecucionGantt(normalizarEtapasGantt(p));var st=normalizarEtapasGantt(p);st[4].startDate=p.executionDate;st[4].dueDate=p.executionDate;escribirHistorialGantt(p,'La apertura volvió a calcularse automáticamente para '+formatoGantt(p.executionDate)+'.',p.executionDate);p.updatedAt=new Date().toISOString();p.updatedBy=actorGantt();guardarRegistroGantt(p).then(renderGanttJarvis).catch(function(){alert('No se pudo actualizar la apertura.');});
+}
+function abrirModalTareaGantt(programId,index){
+  if(!permisoGanttJarvis('editarGantt'))return;var p=ganttJarvisDB.find(function(x){return String(x.id)===String(programId);});if(!p)return;var st=normalizarEtapasGantt(p)[index];if(!st||index===4)return;
+  document.getElementById('ganttTaskModalTitle').textContent='Agregar actividad paralela · '+st.name;document.getElementById('ganttTaskProgramId').value=programId;document.getElementById('ganttTaskStageId').value=st.id;document.getElementById('ganttTaskId').value='';document.getElementById('ganttTaskName').value='';document.getElementById('ganttTaskStart').value=st.startDate;document.getElementById('ganttTaskEnd').value=st.dueDate;document.getElementById('ganttTaskOwner').value='';document.getElementById('ganttTaskNotes').value='';document.getElementById('ganttTaskStart').min=st.startDate;document.getElementById('ganttTaskStart').max=st.dueDate;document.getElementById('ganttTaskEnd').min=st.startDate;document.getElementById('ganttTaskEnd').max=st.dueDate;document.getElementById('ganttTaskRangeNote').textContent='Rango permitido: '+formatoGantt(st.startDate)+' al '+formatoGantt(st.dueDate)+'. La actividad debe iniciar y terminar dentro de esta etapa.';document.getElementById('ganttTaskModal').style.display='flex';
+}
+function editarTareaGantt(programId,index,taskId){
+  if(!permisoGanttJarvis('editarGantt'))return;var p=ganttJarvisDB.find(function(x){return String(x.id)===String(programId);});if(!p)return;var st=normalizarEtapasGantt(p)[index],t=(st.tasks||[]).find(function(x){return String(x.id)===String(taskId);});if(!t)return;
+  abrirModalTareaGantt(programId,index);document.getElementById('ganttTaskModalTitle').textContent='Editar actividad paralela';document.getElementById('ganttTaskId').value=t.id;document.getElementById('ganttTaskName').value=t.name;document.getElementById('ganttTaskStart').value=t.startDate;document.getElementById('ganttTaskEnd').value=t.endDate;document.getElementById('ganttTaskOwner').value=t.owner||'';document.getElementById('ganttTaskNotes').value=t.notes||'';
+}
+function cerrarModalTareaGantt(){document.getElementById('ganttTaskModal').style.display='none';}
+function guardarTareaGantt(){
+  if(!permisoGanttJarvis('editarGantt'))return;var pid=document.getElementById('ganttTaskProgramId').value,sid=document.getElementById('ganttTaskStageId').value,tid=document.getElementById('ganttTaskId').value,name=document.getElementById('ganttTaskName').value.trim(),start=document.getElementById('ganttTaskStart').value,end=document.getElementById('ganttTaskEnd').value,owner=document.getElementById('ganttTaskOwner').value.trim(),notes=document.getElementById('ganttTaskNotes').value.trim();
+  var p=ganttJarvisDB.find(function(x){return String(x.id)===String(pid);});if(!p)return;var stages=normalizarEtapasGantt(p),index=stages.findIndex(function(x){return x.id===sid;}),st=stages[index];if(!st)return;
+  if(!name||!start||!end)return alert('Completa el nombre y las dos fechas de la actividad.');if(end<start)return alert('La fecha de término no puede ser anterior al inicio.');if(start<st.startDate||end>st.dueDate)return alert('Las fechas deben estar dentro del rango de la etapa: '+formatoGantt(st.startDate)+' al '+formatoGantt(st.dueDate)+'.');
+  if(!Array.isArray(st.tasks))st.tasks=[];var stamp=new Date().toISOString(),task;
+  if(tid){task=st.tasks.find(function(x){return String(x.id)===String(tid);});if(!task)return;Object.assign(task,{name:name,startDate:start,endDate:end,owner:owner,notes:notes,updatedAt:stamp,updatedBy:actorGantt()});}
+  else{task={id:'task_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name:name,startDate:start,endDate:end,owner:owner,notes:notes,completed:false,createdAt:stamp,createdBy:actorGantt()};st.tasks.push(task);}
+  escribirHistorialGantt(p,(tid?'Se actualizó':'Se agregó')+' la actividad paralela “'+name+'” en '+st.name+'.',start);p.updatedAt=stamp;p.updatedBy=actorGantt();guardarRegistroGantt(p).then(function(){cerrarModalTareaGantt();renderGanttJarvis();}).catch(function(){alert('No se pudo guardar la actividad paralela.');});
+}
+function eliminarTareaGantt(programId,index,taskId){
+  if(!permisoGanttJarvis('editarGantt'))return;var p=ganttJarvisDB.find(function(x){return String(x.id)===String(programId);});if(!p)return;var st=normalizarEtapasGantt(p)[index];if(!st)return;var i=(st.tasks||[]).findIndex(function(x){return String(x.id)===String(taskId);});if(i<0)return;var t=st.tasks[i];if(!confirm('¿Eliminar la actividad “'+t.name+'”?'))return;st.tasks.splice(i,1);escribirHistorialGantt(p,'Se eliminó la actividad paralela “'+t.name+'” de '+st.name+'.');p.updatedAt=new Date().toISOString();p.updatedBy=actorGantt();guardarRegistroGantt(p).then(renderGanttJarvis).catch(function(){alert('No se pudo eliminar la actividad.');});
 }
 function finalizarEtapaGantt(id,index){
   if(!permisoGanttJarvis('editarGantt'))return alert('No tienes permiso para actualizar el GANTT.');
   var p=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!p)return;var stages=normalizarEtapasGantt(p),st=stages[index];
   if(!st||st.completed)return;if(!st.startDate)return alert('Esta etapa todavía no se encuentra habilitada.');
   if(index>0&&!stages[index-1].completed)return alert('Primero debes finalizar la etapa anterior.');
-  var hoy=isoGanttLocal(new Date());
-  if(index===4&&hoy<st.startDate)return alert('La ejecución está programada para el '+formatoGantt(st.startDate)+'. Aún no corresponde marcarla como ejecutada.');
+  var hoy=isoGanttLocal(new Date());if(index===4&&hoy<st.startDate)return alert('La apertura está programada para '+formatoGantt(st.startDate)+'. Aún no corresponde marcarla como realizada.');
   if(!confirm('¿Confirmas que la etapa “'+st.name+'” del programa “'+p.name+'” ha finalizado?'))return;
   var stamp=new Date().toISOString();st.completed=true;st.completedAt=stamp;st.completedBy=actorGantt();
-  if(index<3){var next=stages[index+1];next.startDate=siguienteDiaHabilGantt(hoy);next.dueDate=sumarDiasHabilesGantt(next.startDate,next.days);}
-  if(index===3){stages[4].startDate=p.executionDate;stages[4].dueDate=p.executionDate;}
-  escribirHistorialGantt(p,'Etapa finalizada: '+st.name+'. '+(index<3?'Se activó '+stages[index+1].name+' desde '+formatoGantt(stages[index+1].startDate)+'.':index===3?'Se mantiene la ejecución programada para '+formatoGantt(p.executionDate)+'.':'Proceso del programa completado.'),hoy);
+  if(index<3){var nextStart=siguienteDiaHabilGantt(hoy);recalcularEtapasDesdeGantt(p,index+1,nextStart);}
+  else if(index===3){st.dueDate=hoy;if(!p.executionDateFixed){p.executionDate=siguienteDiaHabilGantt(hoy);stages[4].startDate=p.executionDate;stages[4].dueDate=p.executionDate;}else{stages[4].startDate=p.executionDate;stages[4].dueDate=p.executionDate;}}
+  escribirHistorialGantt(p,'Etapa finalizada: '+st.name+'. '+(index<3?'Se recalcularon automáticamente las fechas de las etapas siguientes.':index===3?'Apertura prevista: '+formatoGantt(p.executionDate)+'.':'Programa ejecutado y proceso completado.'),hoy);
   p.updatedAt=stamp;p.updatedBy=actorGantt();guardarRegistroGantt(p).then(renderGanttJarvis).catch(function(e){console.error(e);alert('No se pudo actualizar la etapa en Firebase.');});
 }
 function eliminarActividadGantt(id){
