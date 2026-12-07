@@ -1677,7 +1677,49 @@
 @media(max-width:900px){.alumnos-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.alumnos-toolbar{grid-template-columns:1fr 1fr}.alumnos-toolbar input{grid-column:1/-1}}
 @media(max-width:560px){.alumnos-kpis{gap:8px}.alumnos-kpi{padding:11px;gap:8px}.alumnos-kpi-ico{width:34px;height:34px}.alumnos-kpi strong{font-size:1.35rem}.alumnos-toolbar{grid-template-columns:1fr}.alumnos-toolbar input{grid-column:auto}.alumnos-form-grid{grid-template-columns:1fr}}
 
-  </style>
+  
+/* ================= JARVIS+ GANTT ================= */
+#ganttView{display:none;padding:22px 24px 34px;background:var(--bg-color,#f7f5fb);min-height:70vh}
+.gantt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.gantt-top h1{margin:0;color:var(--primary-purple,#4e2ab8);font-size:1.65rem}
+.gantt-top p{margin:5px 0 0;color:var(--text-muted,#777)}
+.gantt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gantt-btn{border:1px solid #ded7ea;background:#fff;color:#34264f;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+.gantt-btn.primary{background:var(--primary-purple,#5630bd);color:#fff;border-color:var(--primary-purple,#5630bd)}
+.gantt-btn:disabled{opacity:.45;cursor:not-allowed}
+.gantt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.gantt-kpi{background:#fff;border:1px solid #e8e2f0;border-radius:13px;padding:15px;box-shadow:0 3px 12px #21123a08}
+.gantt-kpi small{display:block;color:#777;font-weight:600}.gantt-kpi strong{display:block;font-size:1.65rem;color:#20183b;margin-top:5px}
+.gantt-panel{background:#fff;border:1px solid #e8e2f0;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 3px 12px #21123a08}
+.gantt-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.gantt-panel-head h2{margin:0;color:#34264f;font-size:1.05rem}.gantt-panel-head p{margin:4px 0 0;color:#777;font-size:.82rem}
+.gantt-filters{display:flex;gap:8px;flex-wrap:wrap}
+.gantt-filters input,.gantt-filters select,.gantt-form input,.gantt-form select,.gantt-form textarea{border:1px solid #ddd6e8;border-radius:8px;padding:9px 10px;background:#fff;color:#302842;min-width:140px}
+.gantt-scroll{overflow:auto;border:1px solid #eee8f4;border-radius:10px}
+.gantt-grid{min-width:900px}
+.gantt-head-row,.gantt-row{display:grid;grid-template-columns:260px minmax(640px,1fr);min-height:46px}
+.gantt-head-row{position:sticky;top:0;z-index:3;background:#f1ecfa;border-bottom:1px solid #ded6eb}
+.gantt-label{padding:10px 12px;border-right:1px solid #e5deee;font-weight:700;color:#3a2b58;font-size:.82rem;display:flex;align-items:center}
+.gantt-track-head{display:grid;grid-auto-columns:minmax(54px,1fr);grid-auto-flow:column}
+.gantt-week{padding:8px 3px;text-align:center;border-right:1px solid #e9e3f0;font-size:.68rem;color:#6e6480}
+.gantt-week b{display:block;color:#44345f;font-size:.7rem}
+.gantt-section{padding:9px 12px;background:#faf8fd;color:#6b4ab0;font-size:.72rem;font-weight:800;letter-spacing:.05em;border-top:1px solid #eee8f4}
+.gantt-track{position:relative;display:grid;grid-template-columns:repeat(var(--weeks),minmax(54px,1fr));align-items:center;background-image:linear-gradient(to right,#eee9f3 1px,transparent 1px);background-size:calc(100% / var(--weeks)) 100%;min-height:45px}
+.gantt-bar{position:absolute;height:17px;border-radius:6px;min-width:4px;cursor:pointer;box-shadow:inset 0 -2px #00000014}
+.gantt-bar.blue{background:#6684dc}.gantt-bar.teal{background:#22a99b}.gantt-bar.yellow{background:#e9b545}.gantt-bar.gray{background:#8995aa}.gantt-bar.red{background:#df6c73}
+.gantt-bar-progress{height:100%;background:#18253a55;border-radius:6px 0 0 6px}
+.gantt-bar-label{position:absolute;left:7px;top:0;white-space:nowrap;color:#fff;font-size:10px;line-height:17px;text-shadow:0 1px 2px #3338;pointer-events:none}
+.gantt-row-meta{display:block;color:#827990;font-size:.7rem;font-weight:400;margin-top:3px}
+.gantt-table{width:100%;border-collapse:collapse;min-width:720px}.gantt-table th,.gantt-table td{padding:10px 9px;border-bottom:1px solid #eee8f4;text-align:left;font-size:.8rem}.gantt-table th{background:#faf8fd;color:#655879}
+.gantt-pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:.7rem;font-weight:700;background:#eee9f8;color:#5a3ca1}
+.gantt-progress{width:100px;height:7px;border-radius:9px;background:#eee;overflow:hidden;display:inline-block;vertical-align:middle}.gantt-progress span{display:block;height:100%;background:#28a879}
+.gantt-empty{padding:28px;text-align:center;color:#827990}
+.gantt-modal-bg{display:none;position:fixed;inset:0;background:#17102788;z-index:9999;align-items:center;justify-content:center;padding:16px}
+.gantt-modal{background:#fff;border-radius:15px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}
+.gantt-modal h2{margin:0 0 15px;color:#39275c}.gantt-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.gantt-form label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:#655879;font-weight:700}.gantt-form .wide{grid-column:1/-1}.gantt-form textarea{min-height:70px;resize:vertical}
+.gantt-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:760px){#ganttView{padding:14px 10px}.gantt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gantt-head-row,.gantt-row{grid-template-columns:190px minmax(640px,1fr)}.gantt-form{grid-template-columns:1fr}.gantt-form .wide{grid-column:auto}}
+</style>
 </head>
 <body>
 
@@ -2182,6 +2224,8 @@
           <label><input type="checkbox" id="confianzaPermisoEliminarAlumnos"> 🗑️ Permitir eliminar alumnos</label>
           <label><input type="checkbox" id="confianzaPermisoVerRutas"> 🛣️ Permitir visualizar RUTAS</label>
           <label><input type="checkbox" id="confianzaPermisoVerAlumnos"> 👥 Permitir visualizar ALUMNOS</label>
+          <label><input type="checkbox" id="confianzaPermisoVerGantt"> 📊 Permitir visualizar GANTT</label>
+          <label><input type="checkbox" id="confianzaPermisoEditarGantt"> ✏️ Permitir editar GANTT</label>
         </div>
         <button class="btn-save" onclick="crearUsuarioConfianzaJARVIS()">➕ Crear usuario autorizado</button>
         <div id="listaUsuariosConfianzaAdmin" style="margin-top:16px;"></div>
@@ -2555,6 +2599,56 @@
   </div>
 
   
+
+<section id="ganttView">
+  <div class="gantt-top">
+    <div><h1>GANTT · Seguimiento de tiempos</h1><p>Planificación, responsables, duración y avance de actividades de Educación Continua</p></div>
+    <div class="gantt-actions">
+      <button class="gantt-btn" onclick="exportarGanttCSV()">⇩ Exportar</button>
+      <button class="gantt-btn" onclick="window.print()">Imprimir</button>
+      <button class="gantt-btn primary" id="ganttNewBtn" onclick="abrirModalGantt()">＋ Nueva actividad</button>
+    </div>
+  </div>
+  <div class="gantt-kpis" id="ganttKpis"></div>
+  <div class="gantt-panel">
+    <div class="gantt-panel-head">
+      <div><h2>Diagrama de Gantt</h2><p>Las barras representan la duración entre la fecha de inicio y la fecha de término</p></div>
+      <div class="gantt-filters">
+        <input id="ganttSearch" placeholder="Buscar actividad..." oninput="renderGanttJarvis()">
+        <select id="ganttFilterArea" onchange="renderGanttJarvis()"><option value="">Todas las áreas</option></select>
+        <select id="ganttFilterStatus" onchange="renderGanttJarvis()"><option value="">Todos los estados</option><option value="Pendiente">Pendiente</option><option value="En ejecución">En ejecución</option><option value="Completada">Completada</option><option value="Atrasada">Atrasada</option></select>
+        <select id="ganttGroupBy" onchange="renderGanttJarvis()"><option value="area">Agrupar por área</option><option value="date">Agrupar por inicio</option></select>
+      </div>
+    </div>
+    <div class="gantt-scroll"><div class="gantt-grid" id="ganttChart"><div class="gantt-empty">Aún no hay actividades. Agrega la primera para comenzar.</div></div></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.72rem;color:#756b82">
+      <span>🟦 Alistamiento</span><span>🟩 Comercialización</span><span>🟨 Hito / Evento</span><span>⬜ Acompañamiento</span><span>🟥 Actividad crítica</span>
+    </div>
+  </div>
+  <div class="gantt-panel">
+    <div class="gantt-panel-head"><div><h2>Detalle de actividades</h2><p>Actualiza el avance y consulta responsables y fechas</p></div></div>
+    <div style="overflow:auto"><table class="gantt-table"><thead><tr><th>Actividad</th><th>Área</th><th>Responsable</th><th>Inicio</th><th>Fin</th><th>Avance</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="ganttTableBody"><tr><td colspan="8" class="gantt-empty">Sin actividades registradas.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<div class="gantt-modal-bg" id="ganttModal">
+  <div class="gantt-modal">
+    <h2 id="ganttModalTitle">Nueva actividad</h2>
+    <input type="hidden" id="ganttEditId">
+    <div class="gantt-form">
+      <label class="wide">Nombre de la actividad<input id="ganttName" maxlength="140" placeholder="Ej. Elaboración de fichas de programas" required></label>
+      <label>Área / Equipo<input id="ganttArea" maxlength="80" placeholder="Ej. Académico"></label>
+      <label>Responsable<input id="ganttOwner" maxlength="100" placeholder="Nombre del responsable"></label>
+      <label>Fecha de inicio<input id="ganttStart" type="date" required></label>
+      <label>Fecha de término<input id="ganttEnd" type="date" required></label>
+      <label>Tipo de actividad<select id="ganttType"><option value="blue">Alistamiento</option><option value="teal">Comercialización</option><option value="yellow">Evento / Hito</option><option value="gray">Acompañamiento</option><option value="red">Crítica</option></select></label>
+      <label>Avance (%)<input id="ganttProgress" type="number" min="0" max="100" value="0"></label>
+      <label class="wide">Descripción / notas<textarea id="ganttNotes" placeholder="Detalle, entregables o comentarios"></textarea></label>
+    </div>
+    <div class="gantt-modal-actions"><button class="gantt-btn" onclick="cerrarModalGantt()">Cancelar</button><button class="gantt-btn primary" onclick="guardarActividadGantt()">Guardar actividad</button></div>
+  </div>
+</div>
+
 <section class="alumnos-view" id="vistaAlumnos">
   <div class="alumnos-head">
     <div><h1>Seguimiento de Alumnos</h1><p>Registro, control y trazabilidad de comunicaciones</p></div>
@@ -2628,7 +2722,8 @@
     var encabezadosOcultosMaster = [];
     var encabezadosNuevosMaster = [
       { id: 'jarvis-rutas', label: 'RUTAS' },
-      { id: 'jarvis-alumnos', label: 'ALUMNOS' }
+      { id: 'jarvis-alumnos', label: 'ALUMNOS' },
+      { id: 'jarvis-gantt', label: 'GANTT' }
     ];
     var nombresEtapasMaster = [
       { id: 1, name: 'Idea' },
@@ -2840,7 +2935,8 @@
         } else {
           encabezadosNuevosMaster = [
             { id: 'jarvis-rutas', label: 'RUTAS' },
-            { id: 'jarvis-alumnos', label: 'ALUMNOS' }
+            { id: 'jarvis-alumnos', label: 'ALUMNOS' },
+            { id: 'jarvis-gantt', label: 'GANTT' }
           ];
         }
         nombresEtapasMaster = data.nombresEtapasMaster || nombresEtapasMaster;
@@ -4810,6 +4906,10 @@
       var container = document.getElementById('customNavTabsContainer');
       if (!container) return;
       container.innerHTML = '';
+      if(!encabezadosNuevosMaster.some(function(x){return x.id==='jarvis-gantt'||String(x.label||'').trim().toUpperCase()==='GANTT';})){
+        encabezadosNuevosMaster.push({id:'jarvis-gantt',label:'GANTT'});
+        if(typeof guardarConfiguracionEncabezadosJARVIS==='function') guardarConfiguracionEncabezadosJARVIS();
+      }
 
       // Encabezados institucionales solicitados: por ahora son solo rótulos de navegación.
       encabezadosNuevosMaster.forEach(function(item) {
@@ -4823,6 +4923,7 @@
           var esRutas = item.id === 'jarvis-rutas' || String(item.label || '').trim().toUpperCase() === 'RUTAS';
           if(esRutas){ var ruta=customTabsMaster.find(function(x){return String(x.label||'').replace(/^🔗\s*/,'').trim().toUpperCase()==='RUTAS' && x.link;}); abrirAccesoRutasJARVIS(ruta&&ruta.link); return; }
           if(item.id === 'jarvis-alumnos'){ mostrarAlumnos(); return; }
+          if(item.id === 'jarvis-gantt' || String(item.label||'').trim().toUpperCase()==='GANTT'){ mostrarGanttJarvis(); return; }
           mostrarAvisoModuloPendienteJARVIS(item.label);
         };
         container.appendChild(btn);
@@ -4938,6 +5039,7 @@
       document.getElementById('vistaBuscador').style.display = 'none';
       document.getElementById('vistaAdmin').style.display = 'none';
       var vistaAlumnos = document.getElementById('vistaAlumnos'); if (vistaAlumnos) vistaAlumnos.style.display = 'none';
+      var gantt=document.getElementById('ganttView');if(gantt)gantt.style.display='none';
     }
 
     function mostrarInicio() {
@@ -6463,7 +6565,7 @@
         verCV:false, agregarCVs:false, verExcel:false,
         verHorarios:false, agregarHorarios:false, editarHorarios:false,
         verAulas:false, crearReservas:false, editarReservas:false, aprobarReservas:false,
-        editarAlumnos:false, eliminarAlumnos:false, verRutas:false, verAlumnos:false
+        editarAlumnos:false, eliminarAlumnos:false, verRutas:false, verAlumnos:false, verGantt:false, editarGantt:false
       };
     }
 
@@ -6613,6 +6715,7 @@
       sedeFiltroSeleccionada = null;
       aulaFiltroSeleccionada = null;
       filtroPendientesAulas = false;
+      resetTabs();
       mostrarInicio();
     }
 
@@ -6985,10 +7088,12 @@
       permisosNuevos.eliminarAlumnos=!!document.getElementById('confianzaPermisoEliminarAlumnos').checked;
       permisosNuevos.verRutas=!!document.getElementById('confianzaPermisoVerRutas').checked;
       permisosNuevos.verAlumnos=!!document.getElementById('confianzaPermisoVerAlumnos').checked;
+      permisosNuevos.verGantt=!!document.getElementById('confianzaPermisoVerGantt').checked;
+      permisosNuevos.editarGantt=!!document.getElementById('confianzaPermisoEditarGantt').checked;
       var u={id:Date.now(),username:username,displayName:nombre,password:password,sede:sede||'TODAS',activo:true,permisos:permisosNuevos};
       usuariosConfianzaDB.push(u); syncToCloud();
       ['confianzaUsuarioInput','confianzaNombreInput','confianzaPasswordInput','confianzaSedeInput'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;document.getElementById('confianzaPermisoVerRutas').checked=false;document.getElementById('confianzaPermisoVerAlumnos').checked=false;
+      document.getElementById('confianzaPermisoEditarAlumnos').checked=false;document.getElementById('confianzaPermisoEliminarAlumnos').checked=false;document.getElementById('confianzaPermisoVerRutas').checked=false;document.getElementById('confianzaPermisoVerAlumnos').checked=false;document.getElementById('confianzaPermisoVerGantt').checked=false;document.getElementById('confianzaPermisoEditarGantt').checked=false;
       renderizarUsuariosConfianzaJARVIS();
       alert('✅ Usuario autorizado creado. Ahora puedes asignarle permisos.');
     }
@@ -6999,7 +7104,7 @@
       usuariosConfianzaDB.forEach(function(u,idx){
         var p=u.permisos||{};
         var chk=function(key,label){return '<label class="jarvis-permission-toggle">'+label+' <input type="checkbox" '+(p[key]?'checked':'')+' onchange="cambiarPermisoUsuarioConfianzaJARVIS('+idx+',\''+key+'\',this.checked)"></label>';};
-        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+chk('verRutas','🛣️ Visualizar RUTAS')+chk('verAlumnos','👥 Visualizar ALUMNOS')+'</div></div>';
+        cont.innerHTML+='<div style="background:#FFF;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;"><div><strong style="color:var(--primary-purple);">👤 '+escaparHtmlCorreoJARVIS(u.displayName)+'</strong><div style="font-size:.76rem;color:var(--text-muted);">Usuario: '+escaparHtmlCorreoJARVIS(u.username)+' | Sede/Área: '+escaparHtmlCorreoJARVIS(u.sede||'TODAS')+'</div></div><div style="display:flex;gap:6px;"><button class="tab-btn" onclick="cambiarEstadoUsuarioConfianzaJARVIS('+idx+')">'+(u.activo?'🟢 Activo':'⚪ Inactivo')+'</button><button class="btn-danger" onclick="eliminarUsuarioConfianzaJARVIS('+idx+')">❌ Eliminar</button></div></div><div class="jarvis-permissions-grid" style="margin-top:12px;">'+chk('verProcesos','👁️ Ver procesos')+chk('avanzarProcesos','✏️ Avanzar procesos')+chk('crearProcesos','➕ Crear procesos')+chk('personalizarProcesos','⚙️ Personalizar procesos')+chk('verBitacora','📋 Ver bitácora')+chk('descargarBitacora','📄 Descargar bitácora')+chk('verCV','👤 Ver CV')+chk('agregarCVs','➕ Agregar CV')+chk('verExcel','📊 Ver Excel')+chk('verHorarios','🗓️ Ver horarios')+chk('agregarHorarios','➕ Agregar horarios')+chk('editarHorarios','✏️ Editar horarios')+chk('verAulas','🏛️ Ver aulas')+chk('crearReservas','➕ Crear reservas')+chk('editarReservas','✏️ Editar reservas')+chk('aprobarReservas','✅ Aprobar reservas')+chk('editarAlumnos','✏️ Editar alumnos')+chk('eliminarAlumnos','🗑️ Eliminar alumnos')+chk('verRutas','🛣️ Visualizar RUTAS')+chk('verAlumnos','👥 Visualizar ALUMNOS')+chk('verGantt','📊 Visualizar GANTT')+chk('editarGantt','✏️ Editar GANTT')+'</div></div>';
       });
     }
 
@@ -8204,6 +8309,143 @@ function actualizarEncabezadosAlumnos(){
 
     // Inicialización independiente del módulo de alumnos: no toca otros nodos.
     cargarNodosSeguimientoAlumnos();
+
+/* ===================== JARVIS+ GANTT MODULE ===================== */
+var ganttJarvisDB=[];
+var ganttJarvisInicializado=false;
+var ganttJarvisEscuchando=false;
+function permisoGanttJarvis(clave){
+  if(!sesionActual)return false;
+  if(esProgramador || sesionActual.role==='PROGRAMADOR')return true;
+  if(sesionActual.role==='CONFIANZA')return usuarioConfianzaPuedeJARVIS(clave);
+  var p=permisosCuentaActual?permisosCuentaActual():{};
+  return !!(p&&p[clave]);
+}
+function mostrarGanttJarvis(){
+  if(!sesionActual){alert('🔐 GANTT es un apartado restringido. Inicia sesión para solicitar acceso.');abrirModalLogin();return;}
+  if(!permisoGanttJarvis('verGantt')){alert('⛔ Tu cuenta no tiene autorización para visualizar GANTT. Solicita al Programador que habilite ese permiso.');return;}
+  resetTabs();
+  var v=document.getElementById('ganttView');if(v)v.style.display='block';
+  var b=Array.from(document.querySelectorAll('#customNavTabsContainer button')).find(function(x){return x.textContent.trim().toUpperCase()==='GANTT';});if(b)b.classList.add('active');
+  var canEdit=permisoGanttJarvis('editarGantt');
+  var n=document.getElementById('ganttNewBtn');if(n)n.style.display=canEdit?'inline-flex':'none';
+  if(!ganttJarvisEscuchando){
+    ganttJarvisEscuchando=true;
+    db.ref('jarvisData/ganttJarvisDB').on('value',function(snap){
+      var v=snap.val();
+      ganttJarvisDB=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).map(function(k){return v[k];}):[]);
+      ganttJarvisInicializado=true;
+      if(document.getElementById('ganttView').style.display==='block')renderGanttJarvis();
+    });
+  }
+  renderGanttJarvis();
+}
+function fechaGanttLocal(iso){return new Date(String(iso||'')+'T12:00:00');}
+function isoGanttLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function formatoGantt(iso){if(!iso)return '—';return fechaGanttLocal(iso).toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'});}
+function estadoGantt(a){
+  if(Number(a.progress)>=100)return 'Completada';
+  var hoy=isoGanttLocal(new Date());
+  if(a.end<hoy)return 'Atrasada';
+  if(Number(a.progress)>0)return 'En ejecución';
+  return 'Pendiente';
+}
+function escaparGantt(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rangoSemanasGantt(list){
+  var starts=list.map(function(a){return a.start;}).filter(Boolean),ends=list.map(function(a){return a.end;}).filter(Boolean);
+  if(!starts.length)return null;
+  var min=fechaGanttLocal(starts.sort()[0]),max=fechaGanttLocal(ends.sort()[ends.length-1]);
+  min.setDate(min.getDate()-min.getDay()+1);max.setDate(max.getDate()-max.getDay()+7);
+  var weeks=[];for(var d=new Date(min);d<=max;d.setDate(d.getDate()+7))weeks.push(new Date(d));
+  return {min:min,max:max,weeks:weeks};
+}
+function renderGanttJarvis(){
+  if(!document.getElementById('ganttChart'))return;
+  var search=(document.getElementById('ganttSearch')?.value||'').toLowerCase();
+  var area=document.getElementById('ganttFilterArea')?.value||'';
+  var status=document.getElementById('ganttFilterStatus')?.value||'';
+  var group=document.getElementById('ganttGroupBy')?.value||'area';
+  var list=ganttJarvisDB.filter(function(a){return (!search||(a.name+' '+(a.owner||'')+' '+(a.area||'')).toLowerCase().includes(search))&&(!area||a.area===area)&&(!status||estadoGantt(a)===status);}).sort(function(a,b){return (a.start||'').localeCompare(b.start||'');});
+  var areas=Array.from(new Set(ganttJarvisDB.map(function(a){return a.area||'Sin área';}))).sort();
+  var sel=document.getElementById('ganttFilterArea'),prev=sel.value;
+  sel.innerHTML='<option value="">Todas las áreas</option>'+areas.map(function(x){return '<option value="'+escaparGantt(x)+'">'+escaparGantt(x)+'</option>';}).join('');
+  sel.value=areas.includes(prev)?prev:'';
+  var done=ganttJarvisDB.filter(function(a){return estadoGantt(a)==='Completada';}).length;
+  var active=ganttJarvisDB.filter(function(a){return estadoGantt(a)==='En ejecución';}).length;
+  var late=ganttJarvisDB.filter(function(a){return estadoGantt(a)==='Atrasada';}).length;
+  document.getElementById('ganttKpis').innerHTML='<div class="gantt-kpi"><small>Actividades registradas</small><strong>'+ganttJarvisDB.length+'</strong></div><div class="gantt-kpi"><small>En ejecución</small><strong>'+active+'</strong></div><div class="gantt-kpi"><small>Completadas</small><strong>'+done+'</strong></div><div class="gantt-kpi"><small>Alertas por atraso</small><strong>'+late+'</strong></div>';
+  var chart=document.getElementById('ganttChart');
+  if(!list.length){chart.innerHTML='<div class="gantt-empty">'+(ganttJarvisDB.length?'No hay actividades que coincidan con los filtros.':'Aún no hay actividades. Agrega la primera para comenzar.')+'</div>'; }
+  else{
+    var range=rangoSemanasGantt(list),weeks=range.weeks,n=weeks.length;
+    var html='<div class="gantt-head-row"><div class="gantt-label">Actividad / Responsable</div><div class="gantt-track-head">'+weeks.map(function(w){return '<div class="gantt-week"><b>'+w.toLocaleDateString('es-PE',{month:'short',year:'2-digit'}).toUpperCase()+'</b>'+w.getDate()+' '+w.toLocaleDateString('es-PE',{weekday:'short'})+'</div>';}).join('')+'</div></div>';
+    var groups={};list.forEach(function(a){var k=group==='area'?(a.area||'Sin área'):(a.start||'Sin fecha');(groups[k]||(groups[k]=[])).push(a);});
+    Object.keys(groups).sort().forEach(function(k){
+      html+='<div class="gantt-section">'+escaparGantt(group==='area'?k:'INICIO '+formatoGantt(k))+' · '+groups[k].length+' actividades</div>';
+      groups[k].forEach(function(a){
+        var total=(range.max-range.min)/86400000;
+        var left=((fechaGanttLocal(a.start)-range.min)/86400000)/total*100;
+        var width=Math.max(.5,((fechaGanttLocal(a.end)-fechaGanttLocal(a.start)+86400000)/total)*100);
+        var color=['blue','teal','yellow','gray','red'].includes(a.type)?a.type:'blue';
+        html+='<div class="gantt-row"><div class="gantt-label"><div>'+escaparGantt(a.name)+'<small class="gantt-row-meta">'+escaparGantt(a.owner||'Sin responsable')+' · '+formatoGantt(a.start)+' – '+formatoGantt(a.end)+'</small></div></div><div class="gantt-track" style="--weeks:'+n+'"><div class="gantt-bar '+color+'" style="left:'+Math.max(0,left)+'%;width:'+Math.min(100-Math.max(0,left),width)+'%" title="'+escaparGantt(a.name)+' · '+Number(a.progress||0)+'%"><div class="gantt-bar-progress" style="width:'+Math.max(0,Math.min(100,Number(a.progress)||0))+'%"></div><span class="gantt-bar-label">'+escaparGantt(a.name)+'</span></div></div></div>';
+      });
+    });
+    chart.innerHTML=html;
+  }
+  var canEdit=permisoGanttJarvis('editarGantt');
+  document.getElementById('ganttTableBody').innerHTML=list.length?list.map(function(a){
+    var st=estadoGantt(a),id=escaparGantt(a.id);
+    return '<tr><td><strong>'+escaparGantt(a.name)+'</strong>'+(a.notes?'<div style="color:#827990;font-size:.72rem">'+escaparGantt(a.notes)+'</div>':'')+'</td><td>'+escaparGantt(a.area||'—')+'</td><td>'+escaparGantt(a.owner||'—')+'</td><td>'+formatoGantt(a.start)+'</td><td>'+formatoGantt(a.end)+'</td><td><span class="gantt-progress"><span style="width:'+Math.max(0,Math.min(100,Number(a.progress)||0))+'%"></span></span> '+Number(a.progress||0)+'%</td><td><span class="gantt-pill">'+st+'</span></td><td>'+(canEdit?'<button class="gantt-btn" onclick="editarActividadGantt(\''+id+'\')">Editar</button> <button class="gantt-btn" onclick="eliminarActividadGantt(\''+id+'\')">Eliminar</button>':'Solo lectura')+'</td></tr>';
+  }).join(''):'<tr><td colspan="8" class="gantt-empty">Sin actividades registradas.</td></tr>';
+}
+function abrirModalGantt(){
+  if(!permisoGanttJarvis('editarGantt'))return alert('No tienes permiso para editar el GANTT.');
+  document.getElementById('ganttModalTitle').textContent='Nueva actividad';
+  ['ganttEditId','ganttName','ganttArea','ganttOwner','ganttStart','ganttEnd','ganttNotes'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('ganttProgress').value=0;document.getElementById('ganttType').value='blue';
+  document.getElementById('ganttModal').style.display='flex';
+}
+function editarActividadGantt(id){
+  if(!permisoGanttJarvis('editarGantt'))return;
+  var a=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!a)return;
+  abrirModalGantt();document.getElementById('ganttModalTitle').textContent='Editar actividad';
+  document.getElementById('ganttEditId').value=a.id;document.getElementById('ganttName').value=a.name||'';
+  document.getElementById('ganttArea').value=a.area||'';document.getElementById('ganttOwner').value=a.owner||'';
+  document.getElementById('ganttStart').value=a.start||'';document.getElementById('ganttEnd').value=a.end||'';
+  document.getElementById('ganttType').value=a.type||'blue';document.getElementById('ganttProgress').value=Number(a.progress)||0;document.getElementById('ganttNotes').value=a.notes||'';
+}
+function cerrarModalGantt(){document.getElementById('ganttModal').style.display='none';}
+function guardarActividadGantt(){
+  if(!permisoGanttJarvis('editarGantt'))return alert('No tienes permiso para editar el GANTT.');
+  var id=document.getElementById('ganttEditId').value,name=document.getElementById('ganttName').value.trim(),area=document.getElementById('ganttArea').value.trim(),owner=document.getElementById('ganttOwner').value.trim(),start=document.getElementById('ganttStart').value,end=document.getElementById('ganttEnd').value,progress=Math.max(0,Math.min(100,Number(document.getElementById('ganttProgress').value)||0)),type=document.getElementById('ganttType').value,notes=document.getElementById('ganttNotes').value.trim();
+  if(!name||!start||!end)return alert('Completa el nombre y las fechas.');
+  if(end<start)return alert('La fecha de término no puede ser anterior al inicio.');
+  var stamp=new Date().toISOString(),actor=sesionActual.displayName||sesionActual.username;
+  var registro;
+  if(id){
+    var a=ganttJarvisDB.find(function(x){return String(x.id)===String(id);});if(!a)return;
+    registro=Object.assign({},a,{name:name,area:area,owner:owner,start:start,end:end,progress:progress,type:type,notes:notes,updatedAt:stamp,updatedBy:actor});
+  }else{
+    id='gantt_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    registro={id:id,name:name,area:area,owner:owner,start:start,end:end,progress:progress,type:type,notes:notes,createdAt:stamp,createdBy:actor,updatedAt:stamp,updatedBy:actor};
+  }
+  db.ref('jarvisData/ganttJarvisDB/'+id).set(registro).then(function(){cerrarModalGantt();renderGanttJarvis();}).catch(function(e){console.error(e);alert('No se pudo guardar la actividad en Firebase.');});
+}
+function eliminarActividadGantt(id){
+  if(!permisoGanttJarvis('editarGantt'))return alert('No tienes permiso para eliminar actividades.');
+  var idx=ganttJarvisDB.findIndex(function(x){return String(x.id)===String(id);});if(idx<0)return;
+  if(!confirm('¿Eliminar esta actividad del GANTT?'))return;
+  var refId=ganttJarvisDB[idx].id;
+  db.ref('jarvisData/ganttJarvisDB/'+refId).remove().catch(function(e){alert('No se pudo actualizar Firebase.');});
+}
+function exportarGanttCSV(){
+  if(!permisoGanttJarvis('verGantt'))return;
+  var rows=[['Actividad','Área','Responsable','Inicio','Fin','Avance','Estado','Notas']];
+  ganttJarvisDB.forEach(function(a){rows.push([a.name,a.area,a.owner,a.start,a.end,a.progress+'%',estadoGantt(a),a.notes||'']);});
+  var csv='\uFEFF'+rows.map(function(r){return r.map(function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='JARVIS_GANTT_'+isoGanttLocal(new Date())+'.csv';a.click();URL.revokeObjectURL(url);
+}
+/* =================== END JARVIS+ GANTT MODULE =================== */
 </script>
 </body>
 </html>
