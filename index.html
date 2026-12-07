@@ -1737,6 +1737,7 @@
 .gantt-timeline-label{padding:9px 10px;border-right:1px solid #e8e1f0;font-size:12px;font-weight:700}
 .gantt-timeline-track{height:46px;position:relative;border-bottom:1px solid #eee9f3;background-image:linear-gradient(to right,#eee9f3 1px,transparent 1px);background-size:var(--tick-size) 100%;}
 .gantt-timeline-tick{font-size:10px;text-align:center;padding:8px 1px;border-right:1px solid #e7e0ee;white-space:nowrap}
+.gantt-day-tick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:42px;padding:5px 0;line-height:1.05}.gantt-day-tick strong{font-size:12px;color:#40334f;font-weight:800}.gantt-day-tick small{font-size:9px;letter-spacing:.45px;color:#766987;font-weight:700}
 .gantt-timeline-bar{position:absolute;top:13px;height:19px;border-radius:6px;background:#6d54bd;box-shadow:inset 0 -2px #0002;min-width:5px}
 .gantt-timeline-bar.done{background:#16a36a}
 .gantt-timeline-task{position:absolute;top:7px;height:31px;border-radius:5px;opacity:.96;border:1px solid #ffffff99;box-shadow:0 1px 3px #0002;min-width:5px}
@@ -8521,9 +8522,9 @@ function renderGanttJarvis(){
     var min=fechaGanttLocal(startDate),max=fechaGanttLocal(endDate);if(isNaN(min)||isNaN(max)||max<min)max=new Date(min.getTime()+86400000);
     var totalDays=Math.max(1,Math.round((max-min)/86400000)+1),step=scale==='day'?1:7,ticks=[];
     for(var d=0;d<totalDays;d+=step){var td=new Date(min);td.setDate(td.getDate()+d);ticks.push({offset:d,date:td});}
-    var timelineWidth=Math.max(560,ticks.length*(scale==='day'?34:76));
+    var timelineWidth=Math.max(560,ticks.length*(scale==='day'?48:76));
     var tickSize=(100/Math.max(1,ticks.length))+'%';
-    var timelineHead='<div class="gantt-timeline-head"><div class="gantt-timeline-label">Etapa / Actividad</div><div style="display:grid;grid-template-columns:repeat('+ticks.length+',minmax('+(scale==='day'?34:76)+'px,1fr))">'+ticks.map(function(t){return '<div class="gantt-timeline-tick">'+(scale==='day'?t.date.toLocaleDateString('es-PE',{day:'2-digit',month:'short'}):('Sem. '+(Math.floor(t.offset/7)+1)+'<br>'+t.date.toLocaleDateString('es-PE',{day:'2-digit',month:'short'})))+'</div>';}).join('')+'</div></div>';
+    var timelineHead='<div class="gantt-timeline-head"><div class="gantt-timeline-label">Etapa / Actividad</div><div class="gantt-timeline-ticks" style="display:grid;grid-template-columns:repeat('+ticks.length+','+(scale==='day'?'48px':'76px')+')">'+ticks.map(function(t){var month=t.date.toLocaleDateString('es-PE',{month:'short'}).replace('.','').toUpperCase();return '<div class="gantt-timeline-tick '+(scale==='day'?'gantt-day-tick':'')+'">'+(scale==='day'?'<strong>'+String(t.date.getDate()).padStart(2,'0')+'</strong><small>'+month+'</small>':('Sem. '+(Math.floor(t.offset/7)+1)+'<br>'+t.date.toLocaleDateString('es-PE',{day:'2-digit',month:'short'})))+'</div>';}).join('')+'</div></div>';
     var timelineRows=stages.map(function(st,i){
       var label=st.name+(st.completed?' ✓':'');
       var bar='';if(st.startDate&&st.dueDate){var off=Math.max(0,(fechaGanttLocal(st.startDate)-min)/86400000),dur=Math.max(1,(fechaGanttLocal(st.dueDate)-fechaGanttLocal(st.startDate))/86400000+1);var left=off/totalDays*100,width=dur/totalDays*100;bar='<div class="gantt-timeline-bar '+(st.completed?'done':'')+'" style="left:'+left+'%;width:'+Math.min(width,100-left)+'%" title="'+escaparGantt(st.name)+': '+formatoGantt(st.startDate)+' a '+formatoGantt(st.dueDate)+'"></div>';}
